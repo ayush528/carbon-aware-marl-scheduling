@@ -550,6 +550,6 @@ experiments:
   - id: exp035-marl-sota-full
     title: "SOTA-capacity full MARL/NN sweep (all wired variants, 3 seeds, GPU-capable)"
     phase: "3-agents"
-    status: running
+    status: completed
     tag: null
     created: "2026-12-10"

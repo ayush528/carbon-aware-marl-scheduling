@@ -1,0 +1,4098 @@
+{
+  "claim": "Full wired-variant SOTA-capacity sweep (best budget this machine can run): compare carbon ONLY at matched SLA/service; lower carbon with higher SLA is service shedding, not a win. Compact in-repo adaptations are reported as adaptations, not paper-parity SOTA.",
+  "train_weeks": 32,
+  "eval_weeks": 12,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "penalties": [
+    0.1,
+    1.0
+  ],
+  "baselines": {
+    "capacity_bound@penalty0.1": {
+      "run_now": {
+        "carbon_kg": 958.8401,
+        "carbon_kg_stderr": 66.9101,
+        "sla_violation_fraction": 0.1282,
+        "sla_violation_fraction_stderr": 0.0,
+        "unserved_fraction": 0.1282,
+        "unserved_fraction_stderr": 0.0
+      },
+      "band_aware": {
+        "carbon_kg": 958.9137,
+        "carbon_kg_stderr": 66.9028,
+        "sla_violation_fraction": 0.1282,
+        "sla_violation_fraction_stderr": 0.0,
+        "unserved_fraction": 0.1282,
+        "unserved_fraction_stderr": 0.0
+      },
+      "defer": {
+        "carbon_kg": 929.9316,
+        "carbon_kg_stderr": 66.6602,
+        "sla_violation_fraction": 0.2311,
+        "sla_violation_fraction_stderr": 0.006,
+        "unserved_fraction": 0.2311,
+        "unserved_fraction_stderr": 0.006
+      }
+    },
+    "capacity_bound@penalty1": {
+      "run_now": {
+        "carbon_kg": 958.8401,
+        "carbon_kg_stderr": 66.9101,
+        "sla_violation_fraction": 0.1282,
+        "sla_violation_fraction_stderr": 0.0,
+        "unserved_fraction": 0.1282,
+        "unserved_fraction_stderr": 0.0
+      },
+      "band_aware": {
+        "carbon_kg": 958.9137,
+        "carbon_kg_stderr": 66.9028,
+        "sla_violation_fraction": 0.1282,
+        "sla_violation_fraction_stderr": 0.0,
+        "unserved_fraction": 0.1282,
+        "unserved_fraction_stderr": 0.0
+      },
+      "defer": {
+        "carbon_kg": 929.9316,
+        "carbon_kg_stderr": 66.6602,
+        "sla_violation_fraction": 0.2311,
+        "sla_violation_fraction_stderr": 0.006,
+        "unserved_fraction": 0.2311,
+        "unserved_fraction_stderr": 0.006
+      }
+    },
+    "slack@penalty0.1": {
+      "run_now": {
+        "carbon_kg": 1109.0378,
+        "carbon_kg_stderr": 75.9989,
+        "sla_violation_fraction": 0.0,
+        "sla_violation_fraction_stderr": 0.0,
+        "unserved_fraction": 0.0,
+        "unserved_fraction_stderr": 0.0
+      },
+      "band_aware": {
+        "carbon_kg": 1109.1954,
+        "carbon_kg_stderr": 75.9866,
+        "sla_violation_fraction": 0.0,
+        "sla_violation_fraction_stderr": 0.0,
+        "unserved_fraction": 0.0,
+        "unserved_fraction_stderr": 0.0
+      },
+      "defer": {
+        "carbon_kg": 1151.6282,
+        "carbon_kg_stderr": 85.7101,
+        "sla_violation_fraction": 0.0658,
+        "sla_violation_fraction_stderr": 0.0036,
+        "unserved_fraction": 0.0658,
+        "unserved_fraction_stderr": 0.0036
+      }
+    },
+    "slack@penalty1": {
+      "run_now": {
+        "carbon_kg": 1109.0378,
+        "carbon_kg_stderr": 75.9989,
+        "sla_violation_fraction": 0.0,
+        "sla_violation_fraction_stderr": 0.0,
+        "unserved_fraction": 0.0,
+        "unserved_fraction_stderr": 0.0
+      },
+      "band_aware": {
+        "carbon_kg": 1109.1954,
+        "carbon_kg_stderr": 75.9866,
+        "sla_violation_fraction": 0.0,
+        "sla_violation_fraction_stderr": 0.0,
+        "unserved_fraction": 0.0,
+        "unserved_fraction_stderr": 0.0
+      },
+      "defer": {
+        "carbon_kg": 1151.6282,
+        "carbon_kg_stderr": 85.7101,
+        "sla_violation_fraction": 0.0658,
+        "sla_violation_fraction_stderr": 0.0036,
+        "unserved_fraction": 0.0658,
+        "unserved_fraction_stderr": 0.0036
+      }
+    }
+  },
+  "variants": {
+    "ippo": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 886.6217,
+        "carbon_kg_std": 167.5479,
+        "sla_mean": 0.1626,
+        "sla_std": 0.0467,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 976.3368,
+            "carbon_kg_stderr": 68.7418,
+            "sla_violation_fraction": 0.1284,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1284,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 651.8382,
+            "carbon_kg_stderr": 45.8606,
+            "sla_violation_fraction": 0.2287,
+            "sla_violation_fraction_stderr": 0.0048,
+            "unserved_fraction": 0.2287,
+            "unserved_fraction_stderr": 0.0048
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1031.6901,
+            "carbon_kg_stderr": 69.4781,
+            "sla_violation_fraction": 0.1308,
+            "sla_violation_fraction_stderr": 0.0004,
+            "unserved_fraction": 0.1308,
+            "unserved_fraction_stderr": 0.0004
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 971.226,
+        "carbon_kg_std": 17.3493,
+        "sla_mean": 0.1282,
+        "sla_std": 0.0,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 959.0382,
+            "carbon_kg_stderr": 66.847,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 958.8784,
+            "carbon_kg_stderr": 66.9072,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 995.7615,
+            "carbon_kg_stderr": 68.3197,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 880.8426,
+        "carbon_kg_std": 255.2523,
+        "sla_mean": 0.1935,
+        "sla_std": 0.0823,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1023.0468,
+            "carbon_kg_stderr": 59.5965,
+            "sla_violation_fraction": 0.2688,
+            "sla_violation_fraction_stderr": 0.0007,
+            "unserved_fraction": 0.2688,
+            "unserved_fraction_stderr": 0.0007
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 522.4009,
+            "carbon_kg_stderr": 48.6896,
+            "sla_violation_fraction": 0.2327,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.2327,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1097.0801,
+            "carbon_kg_stderr": 76.1688,
+            "sla_violation_fraction": 0.0789,
+            "sla_violation_fraction_stderr": 0.0008,
+            "unserved_fraction": 0.0789,
+            "unserved_fraction_stderr": 0.0008
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 1101.0116,
+        "carbon_kg_std": 215.1568,
+        "sla_mean": 0.0208,
+        "sla_std": 0.0213,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1200.3458,
+            "carbon_kg_stderr": 82.0031,
+            "sla_violation_fraction": 0.0048,
+            "sla_violation_fraction_stderr": 0.0005,
+            "unserved_fraction": 0.0048,
+            "unserved_fraction_stderr": 0.0005
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 802.2698,
+            "carbon_kg_stderr": 65.1993,
+            "sla_violation_fraction": 0.0508,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.0508,
+            "unserved_fraction_stderr": 0.0003
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1300.4191,
+            "carbon_kg_stderr": 83.3227,
+            "sla_violation_fraction": 0.0067,
+            "sla_violation_fraction_stderr": 0.0002,
+            "unserved_fraction": 0.0067,
+            "unserved_fraction_stderr": 0.0002
+          }
+        ]
+      }
+    },
+    "mappo": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 893.656,
+        "carbon_kg_std": 49.9577,
+        "sla_mean": 0.156,
+        "sla_std": 0.0217,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 837.342,
+            "carbon_kg_stderr": 59.5748,
+            "sla_violation_fraction": 0.1585,
+            "sla_violation_fraction_stderr": 0.0009,
+            "unserved_fraction": 0.1585,
+            "unserved_fraction_stderr": 0.0009
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 958.7618,
+            "carbon_kg_stderr": 66.89,
+            "sla_violation_fraction": 0.1283,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1283,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 884.8641,
+            "carbon_kg_stderr": 61.281,
+            "sla_violation_fraction": 0.1812,
+            "sla_violation_fraction_stderr": 0.0013,
+            "unserved_fraction": 0.1812,
+            "unserved_fraction_stderr": 0.0013
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 959.0173,
+        "carbon_kg_std": 0.0375,
+        "sla_mean": 0.1282,
+        "sla_std": 0.0,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 959.0698,
+            "carbon_kg_stderr": 66.8941,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 958.9982,
+            "carbon_kg_stderr": 66.9321,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 958.984,
+            "carbon_kg_stderr": 66.8648,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 685.0358,
+        "carbon_kg_std": 118.8856,
+        "sla_mean": 0.1724,
+        "sla_std": 0.0868,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 523.3143,
+            "carbon_kg_stderr": 49.0588,
+            "sla_violation_fraction": 0.2327,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.2327,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 805.7123,
+            "carbon_kg_stderr": 65.6691,
+            "sla_violation_fraction": 0.0496,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0496,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 726.0808,
+            "carbon_kg_stderr": 55.2155,
+            "sla_violation_fraction": 0.2348,
+            "sla_violation_fraction_stderr": 0.0005,
+            "unserved_fraction": 0.2348,
+            "unserved_fraction_stderr": 0.0005
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 1067.551,
+        "carbon_kg_std": 191.1345,
+        "sla_mean": 0.0325,
+        "sla_std": 0.023,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 805.6175,
+            "carbon_kg_stderr": 65.7076,
+            "sla_violation_fraction": 0.0496,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0496,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1256.3256,
+            "carbon_kg_stderr": 85.6379,
+            "sla_violation_fraction": 0.0479,
+            "sla_violation_fraction_stderr": 0.0002,
+            "unserved_fraction": 0.0479,
+            "unserved_fraction_stderr": 0.0002
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1140.7098,
+            "carbon_kg_stderr": 77.2052,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      }
+    },
+    "ippo_cvar": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 976.6086,
+        "carbon_kg_std": 24.852,
+        "sla_mean": 0.1283,
+        "sla_std": 0.0001,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 959.2069,
+            "carbon_kg_stderr": 66.8126,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 958.8647,
+            "carbon_kg_stderr": 66.9016,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1011.7541,
+            "carbon_kg_stderr": 69.0838,
+            "sla_violation_fraction": 0.1284,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1284,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 974.8578,
+        "carbon_kg_std": 22.4162,
+        "sla_mean": 0.1282,
+        "sla_std": 0.0,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 959.1496,
+            "carbon_kg_stderr": 66.8214,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 958.8652,
+            "carbon_kg_stderr": 66.9018,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1006.5586,
+            "carbon_kg_stderr": 68.8368,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 1174.8905,
+        "carbon_kg_std": 91.6627,
+        "sla_mean": 0.0024,
+        "sla_std": 0.0034,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1110.9728,
+            "carbon_kg_stderr": 76.2262,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1109.1817,
+            "carbon_kg_stderr": 75.9416,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1304.5171,
+            "carbon_kg_stderr": 84.0046,
+            "sla_violation_fraction": 0.0073,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.0073,
+            "unserved_fraction_stderr": 0.0003
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 1174.692,
+        "carbon_kg_std": 91.9107,
+        "sla_mean": 0.0024,
+        "sla_std": 0.0034,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1110.2207,
+            "carbon_kg_stderr": 76.1134,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1109.1833,
+            "carbon_kg_stderr": 75.9443,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1304.6719,
+            "carbon_kg_stderr": 83.915,
+            "sla_violation_fraction": 0.0073,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.0073,
+            "unserved_fraction_stderr": 0.0003
+          }
+        ]
+      }
+    },
+    "gru_ippo": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 747.6779,
+        "carbon_kg_std": 154.2489,
+        "sla_mean": 0.2412,
+        "sla_std": 0.086,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 689.3872,
+            "carbon_kg_stderr": 46.7812,
+            "sla_violation_fraction": 0.3365,
+            "sla_violation_fraction_stderr": 0.0015,
+            "unserved_fraction": 0.3365,
+            "unserved_fraction_stderr": 0.0015
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 594.7774,
+            "carbon_kg_stderr": 50.5937,
+            "sla_violation_fraction": 0.259,
+            "sla_violation_fraction_stderr": 0.0004,
+            "unserved_fraction": 0.259,
+            "unserved_fraction_stderr": 0.0004
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 958.8692,
+            "carbon_kg_stderr": 66.908,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 958.9127,
+        "carbon_kg_std": 0.0344,
+        "sla_mean": 0.1282,
+        "sla_std": 0.0,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 958.9108,
+            "carbon_kg_stderr": 66.9014,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 958.9558,
+            "carbon_kg_stderr": 66.8685,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 958.8715,
+            "carbon_kg_stderr": 66.9095,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 629.5063,
+        "carbon_kg_std": 333.9684,
+        "sla_mean": 0.4036,
+        "sla_std": 0.2836,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 365.6457,
+            "carbon_kg_stderr": 30.2626,
+            "sla_violation_fraction": 0.6923,
+            "sla_violation_fraction_stderr": 0.0012,
+            "unserved_fraction": 0.6923,
+            "unserved_fraction_stderr": 0.0012
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 422.194,
+            "carbon_kg_stderr": 40.0519,
+            "sla_violation_fraction": 0.5005,
+            "sla_violation_fraction_stderr": 0.0012,
+            "unserved_fraction": 0.5005,
+            "unserved_fraction_stderr": 0.0012
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1100.6792,
+            "carbon_kg_stderr": 74.9618,
+            "sla_violation_fraction": 0.0181,
+            "sla_violation_fraction_stderr": 0.0011,
+            "unserved_fraction": 0.0181,
+            "unserved_fraction_stderr": 0.0011
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 1144.7862,
+        "carbon_kg_std": 100.4045,
+        "sla_mean": 0.1015,
+        "sla_std": 0.1073,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1043.6194,
+            "carbon_kg_stderr": 65.7429,
+            "sla_violation_fraction": 0.2499,
+            "sla_violation_fraction_stderr": 0.0018,
+            "unserved_fraction": 0.2499,
+            "unserved_fraction_stderr": 0.0018
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1281.6572,
+            "carbon_kg_stderr": 88.3239,
+            "sla_violation_fraction": 0.0547,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.0547,
+            "unserved_fraction_stderr": 0.0003
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1109.082,
+            "carbon_kg_stderr": 75.9983,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      }
+    },
+    "gru_mappo": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 948.504,
+        "carbon_kg_std": 14.8699,
+        "sla_mean": 0.1315,
+        "sla_std": 0.0046,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 927.4753,
+            "carbon_kg_stderr": 65.5469,
+            "sla_violation_fraction": 0.138,
+            "sla_violation_fraction_stderr": 0.0002,
+            "unserved_fraction": 0.138,
+            "unserved_fraction_stderr": 0.0002
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 959.1451,
+            "carbon_kg_stderr": 66.9235,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 958.8916,
+            "carbon_kg_stderr": 66.9029,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 959.0297,
+        "carbon_kg_std": 0.1108,
+        "sla_mean": 0.1282,
+        "sla_std": 0.0,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 959.1088,
+            "carbon_kg_stderr": 66.8901,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 959.1073,
+            "carbon_kg_stderr": 66.9265,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 958.873,
+            "carbon_kg_stderr": 66.906,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 872.6831,
+        "carbon_kg_std": 254.4147,
+        "sla_mean": 0.1869,
+        "sla_std": 0.2052,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 513.8245,
+            "carbon_kg_stderr": 41.6369,
+            "sla_violation_fraction": 0.4769,
+            "sla_violation_fraction_stderr": 0.0013,
+            "unserved_fraction": 0.4769,
+            "unserved_fraction_stderr": 0.0013
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1074.5986,
+            "carbon_kg_stderr": 74.9789,
+            "sla_violation_fraction": 0.0497,
+            "sla_violation_fraction_stderr": 0.0001,
+            "unserved_fraction": 0.0497,
+            "unserved_fraction_stderr": 0.0001
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1029.6263,
+            "carbon_kg_stderr": 77.5367,
+            "sla_violation_fraction": 0.0341,
+            "sla_violation_fraction_stderr": 0.0037,
+            "unserved_fraction": 0.0341,
+            "unserved_fraction_stderr": 0.0037
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 1073.6664,
+        "carbon_kg_std": 142.7072,
+        "sla_mean": 0.0343,
+        "sla_std": 0.033,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 881.6142,
+            "carbon_kg_stderr": 72.1943,
+            "sla_violation_fraction": 0.0789,
+            "sla_violation_fraction_stderr": 0.0031,
+            "unserved_fraction": 0.0789,
+            "unserved_fraction_stderr": 0.0031
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1223.4043,
+            "carbon_kg_stderr": 83.846,
+            "sla_violation_fraction": 0.0241,
+            "sla_violation_fraction_stderr": 0.0004,
+            "unserved_fraction": 0.0241,
+            "unserved_fraction_stderr": 0.0004
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1115.9808,
+            "carbon_kg_stderr": 75.9537,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      }
+    },
+    "transformer_ippo": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 836.4614,
+        "carbon_kg_std": 173.2586,
+        "sla_mean": 0.1723,
+        "sla_std": 0.0624,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 958.9671,
+            "carbon_kg_stderr": 66.8595,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 591.4368,
+            "carbon_kg_stderr": 49.6295,
+            "sla_violation_fraction": 0.2606,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.2606,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 958.9804,
+            "carbon_kg_stderr": 66.8533,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 958.9275,
+        "carbon_kg_std": 0.0416,
+        "sla_mean": 0.1282,
+        "sla_std": 0.0,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 958.8698,
+            "carbon_kg_stderr": 66.9079,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 958.9664,
+            "carbon_kg_stderr": 66.8596,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 958.9462,
+            "carbon_kg_stderr": 66.8701,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 784.6807,
+        "carbon_kg_std": 442.3024,
+        "sla_mean": 0.2663,
+        "sla_std": 0.1842,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 535.4619,
+            "carbon_kg_stderr": 48.7201,
+            "sla_violation_fraction": 0.2494,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.2494,
+            "unserved_fraction_stderr": 0.0003
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 412.4355,
+            "carbon_kg_stderr": 40.6806,
+            "sla_violation_fraction": 0.4999,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.4999,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1406.1448,
+            "carbon_kg_stderr": 88.8895,
+            "sla_violation_fraction": 0.0496,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0496,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 1008.5089,
+        "carbon_kg_std": 143.3598,
+        "sla_mean": 0.0165,
+        "sla_std": 0.0234,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 805.7677,
+            "carbon_kg_stderr": 65.6312,
+            "sla_violation_fraction": 0.0496,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0496,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1109.6898,
+            "carbon_kg_stderr": 75.9959,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1110.0692,
+            "carbon_kg_stderr": 75.7369,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      }
+    },
+    "iql": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 569.5596,
+        "carbon_kg_std": 88.9972,
+        "sla_mean": 0.2966,
+        "sla_std": 0.0493,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 546.9226,
+            "carbon_kg_stderr": 31.0087,
+            "sla_violation_fraction": 0.3229,
+            "sla_violation_fraction_stderr": 0.0148,
+            "unserved_fraction": 0.3229,
+            "unserved_fraction_stderr": 0.0148
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 688.0995,
+            "carbon_kg_stderr": 37.715,
+            "sla_violation_fraction": 0.2276,
+            "sla_violation_fraction_stderr": 0.0124,
+            "unserved_fraction": 0.2276,
+            "unserved_fraction_stderr": 0.0124
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 473.6567,
+            "carbon_kg_stderr": 28.3696,
+            "sla_violation_fraction": 0.3394,
+            "sla_violation_fraction_stderr": 0.0157,
+            "unserved_fraction": 0.3394,
+            "unserved_fraction_stderr": 0.0157
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 890.603,
+        "carbon_kg_std": 109.8213,
+        "sla_mean": 0.2357,
+        "sla_std": 0.0201,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 788.7386,
+            "carbon_kg_stderr": 56.9432,
+            "sla_violation_fraction": 0.218,
+            "sla_violation_fraction_stderr": 0.0012,
+            "unserved_fraction": 0.218,
+            "unserved_fraction_stderr": 0.0012
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 840.0028,
+            "carbon_kg_stderr": 58.5577,
+            "sla_violation_fraction": 0.2253,
+            "sla_violation_fraction_stderr": 0.0027,
+            "unserved_fraction": 0.2253,
+            "unserved_fraction_stderr": 0.0027
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1043.0675,
+            "carbon_kg_stderr": 63.7649,
+            "sla_violation_fraction": 0.2639,
+            "sla_violation_fraction_stderr": 0.0012,
+            "unserved_fraction": 0.2639,
+            "unserved_fraction_stderr": 0.0012
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 638.1451,
+        "carbon_kg_std": 37.3426,
+        "sla_mean": 0.1504,
+        "sla_std": 0.0276,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 620.5277,
+            "carbon_kg_stderr": 43.5198,
+            "sla_violation_fraction": 0.1584,
+            "sla_violation_fraction_stderr": 0.0148,
+            "unserved_fraction": 0.1584,
+            "unserved_fraction_stderr": 0.0148
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 603.8386,
+            "carbon_kg_stderr": 34.8486,
+            "sla_violation_fraction": 0.1794,
+            "sla_violation_fraction_stderr": 0.0194,
+            "unserved_fraction": 0.1794,
+            "unserved_fraction_stderr": 0.0194
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 690.0691,
+            "carbon_kg_stderr": 40.875,
+            "sla_violation_fraction": 0.1133,
+            "sla_violation_fraction_stderr": 0.0154,
+            "unserved_fraction": 0.1133,
+            "unserved_fraction_stderr": 0.0154
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 990.7895,
+        "carbon_kg_std": 97.3475,
+        "sla_mean": 0.0519,
+        "sla_std": 0.032,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1115.2556,
+            "carbon_kg_stderr": 76.2089,
+            "sla_violation_fraction": 0.0066,
+            "sla_violation_fraction_stderr": 0.0005,
+            "unserved_fraction": 0.0066,
+            "unserved_fraction_stderr": 0.0005
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 877.606,
+            "carbon_kg_stderr": 51.7765,
+            "sla_violation_fraction": 0.0732,
+            "sla_violation_fraction_stderr": 0.008,
+            "unserved_fraction": 0.0732,
+            "unserved_fraction_stderr": 0.008
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 979.5068,
+            "carbon_kg_stderr": 75.1726,
+            "sla_violation_fraction": 0.0758,
+            "sla_violation_fraction_stderr": 0.0015,
+            "unserved_fraction": 0.0758,
+            "unserved_fraction_stderr": 0.0015
+          }
+        ]
+      }
+    },
+    "vdn": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 634.9644,
+        "carbon_kg_std": 56.6546,
+        "sla_mean": 0.2781,
+        "sla_std": 0.0384,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 604.2364,
+            "carbon_kg_stderr": 36.444,
+            "sla_violation_fraction": 0.2962,
+            "sla_violation_fraction_stderr": 0.0135,
+            "unserved_fraction": 0.2962,
+            "unserved_fraction_stderr": 0.0135
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 714.41,
+            "carbon_kg_stderr": 38.6106,
+            "sla_violation_fraction": 0.2248,
+            "sla_violation_fraction_stderr": 0.0127,
+            "unserved_fraction": 0.2248,
+            "unserved_fraction_stderr": 0.0127
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 586.2468,
+            "carbon_kg_stderr": 28.9897,
+            "sla_violation_fraction": 0.3134,
+            "sla_violation_fraction_stderr": 0.0197,
+            "unserved_fraction": 0.3134,
+            "unserved_fraction_stderr": 0.0197
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 966.0191,
+        "carbon_kg_std": 62.8188,
+        "sla_mean": 0.2107,
+        "sla_std": 0.0122,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 913.5543,
+            "carbon_kg_stderr": 53.8323,
+            "sla_violation_fraction": 0.2277,
+            "sla_violation_fraction_stderr": 0.0053,
+            "unserved_fraction": 0.2277,
+            "unserved_fraction_stderr": 0.0053
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 930.1638,
+            "carbon_kg_stderr": 56.4394,
+            "sla_violation_fraction": 0.205,
+            "sla_violation_fraction_stderr": 0.0039,
+            "unserved_fraction": 0.205,
+            "unserved_fraction_stderr": 0.0039
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1054.3393,
+            "carbon_kg_stderr": 64.528,
+            "sla_violation_fraction": 0.1995,
+            "sla_violation_fraction_stderr": 0.0005,
+            "unserved_fraction": 0.1995,
+            "unserved_fraction_stderr": 0.0005
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 680.6647,
+        "carbon_kg_std": 102.5673,
+        "sla_mean": 0.1627,
+        "sla_std": 0.0305,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 567.1456,
+            "carbon_kg_stderr": 35.1793,
+            "sla_violation_fraction": 0.203,
+            "sla_violation_fraction_stderr": 0.0236,
+            "unserved_fraction": 0.203,
+            "unserved_fraction_stderr": 0.0236
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 659.2249,
+            "carbon_kg_stderr": 36.5212,
+            "sla_violation_fraction": 0.1556,
+            "sla_violation_fraction_stderr": 0.0199,
+            "unserved_fraction": 0.1556,
+            "unserved_fraction_stderr": 0.0199
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 815.6237,
+            "carbon_kg_stderr": 52.6176,
+            "sla_violation_fraction": 0.1294,
+            "sla_violation_fraction_stderr": 0.0087,
+            "unserved_fraction": 0.1294,
+            "unserved_fraction_stderr": 0.0087
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 1029.6984,
+        "carbon_kg_std": 49.6781,
+        "sla_mean": 0.0578,
+        "sla_std": 0.0323,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1072.3891,
+            "carbon_kg_stderr": 81.8772,
+            "sla_violation_fraction": 0.0155,
+            "sla_violation_fraction_stderr": 0.0007,
+            "unserved_fraction": 0.0155,
+            "unserved_fraction_stderr": 0.0007
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 960.0312,
+            "carbon_kg_stderr": 67.6344,
+            "sla_violation_fraction": 0.0937,
+            "sla_violation_fraction_stderr": 0.0065,
+            "unserved_fraction": 0.0937,
+            "unserved_fraction_stderr": 0.0065
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1056.6749,
+            "carbon_kg_stderr": 88.159,
+            "sla_violation_fraction": 0.0643,
+            "sla_violation_fraction_stderr": 0.0042,
+            "unserved_fraction": 0.0643,
+            "unserved_fraction_stderr": 0.0042
+          }
+        ]
+      }
+    },
+    "qmix": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 915.065,
+        "carbon_kg_std": 63.1121,
+        "sla_mean": 0.1522,
+        "sla_std": 0.0209,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 962.2406,
+            "carbon_kg_stderr": 69.4625,
+            "sla_violation_fraction": 0.1489,
+            "sla_violation_fraction_stderr": 0.0017,
+            "unserved_fraction": 0.1489,
+            "unserved_fraction_stderr": 0.0017
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 825.8604,
+            "carbon_kg_stderr": 60.1781,
+            "sla_violation_fraction": 0.1793,
+            "sla_violation_fraction_stderr": 0.0019,
+            "unserved_fraction": 0.1793,
+            "unserved_fraction_stderr": 0.0019
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 957.0939,
+            "carbon_kg_stderr": 66.7148,
+            "sla_violation_fraction": 0.1283,
+            "sla_violation_fraction_stderr": 0.0001,
+            "unserved_fraction": 0.1283,
+            "unserved_fraction_stderr": 0.0001
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 861.3139,
+        "carbon_kg_std": 150.9458,
+        "sla_mean": 0.1747,
+        "sla_std": 0.0479,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 991.2559,
+            "carbon_kg_stderr": 70.0812,
+            "sla_violation_fraction": 0.1527,
+            "sla_violation_fraction_stderr": 0.0015,
+            "unserved_fraction": 0.1527,
+            "unserved_fraction_stderr": 0.0015
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 649.6689,
+            "carbon_kg_stderr": 53.4402,
+            "sla_violation_fraction": 0.2411,
+            "sla_violation_fraction_stderr": 0.0016,
+            "unserved_fraction": 0.2411,
+            "unserved_fraction_stderr": 0.0016
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 943.0168,
+            "carbon_kg_stderr": 64.829,
+            "sla_violation_fraction": 0.1302,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.1302,
+            "unserved_fraction_stderr": 0.0003
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 1177.4899,
+        "carbon_kg_std": 80.2203,
+        "sla_mean": 0.0227,
+        "sla_std": 0.0193,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1133.1899,
+            "carbon_kg_stderr": 77.7845,
+            "sla_violation_fraction": 0.0472,
+            "sla_violation_fraction_stderr": 0.0055,
+            "unserved_fraction": 0.0472,
+            "unserved_fraction_stderr": 0.0055
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1109.1906,
+            "carbon_kg_stderr": 75.9908,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1290.0893,
+            "carbon_kg_stderr": 79.973,
+            "sla_violation_fraction": 0.021,
+            "sla_violation_fraction_stderr": 0.0006,
+            "unserved_fraction": 0.021,
+            "unserved_fraction_stderr": 0.0006
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 1177.4899,
+        "carbon_kg_std": 80.2203,
+        "sla_mean": 0.0227,
+        "sla_std": 0.0193,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1133.1899,
+            "carbon_kg_stderr": 77.7845,
+            "sla_violation_fraction": 0.0472,
+            "sla_violation_fraction_stderr": 0.0055,
+            "unserved_fraction": 0.0472,
+            "unserved_fraction_stderr": 0.0055
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1109.1906,
+            "carbon_kg_stderr": 75.9908,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1290.0893,
+            "carbon_kg_stderr": 79.973,
+            "sla_violation_fraction": 0.021,
+            "sla_violation_fraction_stderr": 0.0006,
+            "unserved_fraction": 0.021,
+            "unserved_fraction_stderr": 0.0006
+          }
+        ]
+      }
+    },
+    "qplex": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 856.8944,
+        "carbon_kg_std": 149.3251,
+        "sla_mean": 0.2299,
+        "sla_std": 0.1122,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 646.2069,
+            "carbon_kg_stderr": 49.6902,
+            "sla_violation_fraction": 0.3862,
+            "sla_violation_fraction_stderr": 0.0037,
+            "unserved_fraction": 0.3862,
+            "unserved_fraction_stderr": 0.0037
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 974.6902,
+            "carbon_kg_stderr": 68.6114,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 949.7862,
+            "carbon_kg_stderr": 65.2939,
+            "sla_violation_fraction": 0.1754,
+            "sla_violation_fraction_stderr": 0.0008,
+            "unserved_fraction": 0.1754,
+            "unserved_fraction_stderr": 0.0008
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 958.1822,
+        "carbon_kg_std": 33.0525,
+        "sla_mean": 0.2195,
+        "sla_std": 0.0692,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 998.2492,
+            "carbon_kg_stderr": 65.9554,
+            "sla_violation_fraction": 0.2957,
+            "sla_violation_fraction_stderr": 0.0005,
+            "unserved_fraction": 0.2957,
+            "unserved_fraction_stderr": 0.0005
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 958.9977,
+            "carbon_kg_stderr": 66.8439,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 917.2998,
+            "carbon_kg_stderr": 63.592,
+            "sla_violation_fraction": 0.2346,
+            "sla_violation_fraction_stderr": 0.0002,
+            "unserved_fraction": 0.2346,
+            "unserved_fraction_stderr": 0.0002
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 988.6433,
+        "carbon_kg_std": 211.4897,
+        "sla_mean": 0.0679,
+        "sla_std": 0.0458,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1281.283,
+            "carbon_kg_stderr": 82.2156,
+            "sla_violation_fraction": 0.0147,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.0147,
+            "unserved_fraction_stderr": 0.0003
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 895.8336,
+            "carbon_kg_stderr": 62.8525,
+            "sla_violation_fraction": 0.1266,
+            "sla_violation_fraction_stderr": 0.0034,
+            "unserved_fraction": 0.1266,
+            "unserved_fraction_stderr": 0.0034
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 788.8134,
+            "carbon_kg_stderr": 63.654,
+            "sla_violation_fraction": 0.0624,
+            "sla_violation_fraction_stderr": 0.001,
+            "unserved_fraction": 0.0624,
+            "unserved_fraction_stderr": 0.001
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 1203.516,
+        "carbon_kg_std": 132.783,
+        "sla_mean": 0.0079,
+        "sla_std": 0.0112,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1110.0885,
+            "carbon_kg_stderr": 75.7373,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1391.2987,
+            "carbon_kg_stderr": 89.7593,
+            "sla_violation_fraction": 0.0237,
+            "sla_violation_fraction_stderr": 0.0017,
+            "unserved_fraction": 0.0237,
+            "unserved_fraction_stderr": 0.0017
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1109.1608,
+            "carbon_kg_stderr": 75.9787,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      }
+    },
+    "wqmix": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 835.7791,
+        "carbon_kg_std": 37.6917,
+        "sla_mean": 0.1915,
+        "sla_std": 0.0262,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 791.002,
+            "carbon_kg_stderr": 50.4346,
+            "sla_violation_fraction": 0.2002,
+            "sla_violation_fraction_stderr": 0.0083,
+            "unserved_fraction": 0.2002,
+            "unserved_fraction_stderr": 0.0083
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 833.1225,
+            "carbon_kg_stderr": 51.2889,
+            "sla_violation_fraction": 0.2184,
+            "sla_violation_fraction_stderr": 0.0071,
+            "unserved_fraction": 0.2184,
+            "unserved_fraction_stderr": 0.0071
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 883.2128,
+            "carbon_kg_stderr": 55.1758,
+            "sla_violation_fraction": 0.1559,
+            "sla_violation_fraction_stderr": 0.0058,
+            "unserved_fraction": 0.1559,
+            "unserved_fraction_stderr": 0.0058
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 746.9671,
+        "carbon_kg_std": 335.7676,
+        "sla_mean": 0.3093,
+        "sla_std": 0.2392,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1004.9184,
+            "carbon_kg_stderr": 66.2063,
+            "sla_violation_fraction": 0.1389,
+            "sla_violation_fraction_stderr": 0.0018,
+            "unserved_fraction": 0.1389,
+            "unserved_fraction_stderr": 0.0018
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 963.2532,
+            "carbon_kg_stderr": 66.8068,
+            "sla_violation_fraction": 0.1415,
+            "sla_violation_fraction_stderr": 0.0014,
+            "unserved_fraction": 0.1415,
+            "unserved_fraction_stderr": 0.0014
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 272.7298,
+            "carbon_kg_stderr": 28.4182,
+            "sla_violation_fraction": 0.6476,
+            "sla_violation_fraction_stderr": 0.0001,
+            "unserved_fraction": 0.6476,
+            "unserved_fraction_stderr": 0.0001
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 877.5385,
+        "carbon_kg_std": 89.2326,
+        "sla_mean": 0.0836,
+        "sla_std": 0.0312,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 816.462,
+            "carbon_kg_stderr": 58.0135,
+            "sla_violation_fraction": 0.111,
+            "sla_violation_fraction_stderr": 0.0137,
+            "unserved_fraction": 0.111,
+            "unserved_fraction_stderr": 0.0137
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 812.4424,
+            "carbon_kg_stderr": 60.0073,
+            "sla_violation_fraction": 0.0998,
+            "sla_violation_fraction_stderr": 0.0116,
+            "unserved_fraction": 0.0998,
+            "unserved_fraction_stderr": 0.0116
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1003.7111,
+            "carbon_kg_stderr": 74.7935,
+            "sla_violation_fraction": 0.04,
+            "sla_violation_fraction_stderr": 0.0036,
+            "unserved_fraction": 0.04,
+            "unserved_fraction_stderr": 0.0036
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 1078.5172,
+        "carbon_kg_std": 64.8037,
+        "sla_mean": 0.0227,
+        "sla_std": 0.0314,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1127.3348,
+            "carbon_kg_stderr": 78.374,
+            "sla_violation_fraction": 0.0011,
+            "sla_violation_fraction_stderr": 0.0007,
+            "unserved_fraction": 0.0011,
+            "unserved_fraction_stderr": 0.0007
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 986.9377,
+            "carbon_kg_stderr": 77.3801,
+            "sla_violation_fraction": 0.0671,
+            "sla_violation_fraction_stderr": 0.0022,
+            "unserved_fraction": 0.0671,
+            "unserved_fraction_stderr": 0.0022
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1121.2792,
+            "carbon_kg_stderr": 74.544,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      }
+    },
+    "deepsets_qmix": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 700.9688,
+        "carbon_kg_std": 88.3146,
+        "sla_mean": 0.2881,
+        "sla_std": 0.0176,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 701.896,
+            "carbon_kg_stderr": 38.4844,
+            "sla_violation_fraction": 0.2639,
+            "sla_violation_fraction_stderr": 0.0137,
+            "unserved_fraction": 0.2639,
+            "unserved_fraction_stderr": 0.0137
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 808.665,
+            "carbon_kg_stderr": 53.698,
+            "sla_violation_fraction": 0.3052,
+            "sla_violation_fraction_stderr": 0.0061,
+            "unserved_fraction": 0.3052,
+            "unserved_fraction_stderr": 0.0061
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 592.3453,
+            "carbon_kg_stderr": 37.2706,
+            "sla_violation_fraction": 0.2952,
+            "sla_violation_fraction_stderr": 0.0094,
+            "unserved_fraction": 0.2952,
+            "unserved_fraction_stderr": 0.0094
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 820.9629,
+        "carbon_kg_std": 206.2503,
+        "sla_mean": 0.233,
+        "sla_std": 0.1449,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 529.4567,
+            "carbon_kg_stderr": 43.3681,
+            "sla_violation_fraction": 0.4379,
+            "sla_violation_fraction_stderr": 0.0035,
+            "unserved_fraction": 0.4379,
+            "unserved_fraction_stderr": 0.0035
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 975.4832,
+            "carbon_kg_stderr": 67.5989,
+            "sla_violation_fraction": 0.1324,
+            "sla_violation_fraction_stderr": 0.0004,
+            "unserved_fraction": 0.1324,
+            "unserved_fraction_stderr": 0.0004
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 957.9488,
+            "carbon_kg_stderr": 66.5602,
+            "sla_violation_fraction": 0.1287,
+            "sla_violation_fraction_stderr": 0.0002,
+            "unserved_fraction": 0.1287,
+            "unserved_fraction_stderr": 0.0002
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 786.8712,
+        "carbon_kg_std": 70.6697,
+        "sla_mean": 0.1006,
+        "sla_std": 0.0404,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 836.1288,
+            "carbon_kg_stderr": 51.7697,
+            "sla_violation_fraction": 0.0725,
+            "sla_violation_fraction_stderr": 0.0071,
+            "unserved_fraction": 0.0725,
+            "unserved_fraction_stderr": 0.0071
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 686.9326,
+            "carbon_kg_stderr": 47.6857,
+            "sla_violation_fraction": 0.1577,
+            "sla_violation_fraction_stderr": 0.0124,
+            "unserved_fraction": 0.1577,
+            "unserved_fraction_stderr": 0.0124
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 837.5522,
+            "carbon_kg_stderr": 58.1579,
+            "sla_violation_fraction": 0.0716,
+            "sla_violation_fraction_stderr": 0.0069,
+            "unserved_fraction": 0.0716,
+            "unserved_fraction_stderr": 0.0069
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 957.2527,
+        "carbon_kg_std": 144.0676,
+        "sla_mean": 0.1412,
+        "sla_std": 0.1275,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1142.1066,
+            "carbon_kg_stderr": 79.7495,
+            "sla_violation_fraction": 0.0656,
+            "sla_violation_fraction_stderr": 0.0028,
+            "unserved_fraction": 0.0656,
+            "unserved_fraction_stderr": 0.0028
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 939.0214,
+            "carbon_kg_stderr": 67.3425,
+            "sla_violation_fraction": 0.0372,
+            "sla_violation_fraction_stderr": 0.002,
+            "unserved_fraction": 0.0372,
+            "unserved_fraction_stderr": 0.002
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 790.6302,
+            "carbon_kg_stderr": 57.2948,
+            "sla_violation_fraction": 0.3208,
+            "sla_violation_fraction_stderr": 0.0038,
+            "unserved_fraction": 0.3208,
+            "unserved_fraction_stderr": 0.0038
+          }
+        ]
+      }
+    },
+    "attention_qmix": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 755.4479,
+        "carbon_kg_std": 76.4789,
+        "sla_mean": 0.2238,
+        "sla_std": 0.0359,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 730.3058,
+            "carbon_kg_stderr": 43.5623,
+            "sla_violation_fraction": 0.2452,
+            "sla_violation_fraction_stderr": 0.0131,
+            "unserved_fraction": 0.2452,
+            "unserved_fraction_stderr": 0.0131
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 859.1202,
+            "carbon_kg_stderr": 53.5352,
+            "sla_violation_fraction": 0.1732,
+            "sla_violation_fraction_stderr": 0.0056,
+            "unserved_fraction": 0.1732,
+            "unserved_fraction_stderr": 0.0056
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 676.9178,
+            "carbon_kg_stderr": 46.7095,
+            "sla_violation_fraction": 0.253,
+            "sla_violation_fraction_stderr": 0.0072,
+            "unserved_fraction": 0.253,
+            "unserved_fraction_stderr": 0.0072
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 901.2792,
+        "carbon_kg_std": 59.563,
+        "sla_mean": 0.1656,
+        "sla_std": 0.0174,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 952.2336,
+            "carbon_kg_stderr": 63.9109,
+            "sla_violation_fraction": 0.1467,
+            "sla_violation_fraction_stderr": 0.0018,
+            "unserved_fraction": 0.1467,
+            "unserved_fraction_stderr": 0.0018
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 817.7127,
+            "carbon_kg_stderr": 53.5424,
+            "sla_violation_fraction": 0.1886,
+            "sla_violation_fraction_stderr": 0.003,
+            "unserved_fraction": 0.1886,
+            "unserved_fraction_stderr": 0.003
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 933.8913,
+            "carbon_kg_stderr": 65.6067,
+            "sla_violation_fraction": 0.1614,
+            "sla_violation_fraction_stderr": 0.0014,
+            "unserved_fraction": 0.1614,
+            "unserved_fraction_stderr": 0.0014
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 779.9142,
+        "carbon_kg_std": 54.6649,
+        "sla_mean": 0.1702,
+        "sla_std": 0.0622,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 746.0158,
+            "carbon_kg_stderr": 44.5194,
+            "sla_violation_fraction": 0.1464,
+            "sla_violation_fraction_stderr": 0.0172,
+            "unserved_fraction": 0.1464,
+            "unserved_fraction_stderr": 0.0172
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 857.0345,
+            "carbon_kg_stderr": 56.4857,
+            "sla_violation_fraction": 0.1087,
+            "sla_violation_fraction_stderr": 0.0116,
+            "unserved_fraction": 0.1087,
+            "unserved_fraction_stderr": 0.0116
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 736.6924,
+            "carbon_kg_stderr": 50.9064,
+            "sla_violation_fraction": 0.2554,
+            "sla_violation_fraction_stderr": 0.0123,
+            "unserved_fraction": 0.2554,
+            "unserved_fraction_stderr": 0.0123
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 1085.3407,
+        "carbon_kg_std": 83.6904,
+        "sla_mean": 0.1295,
+        "sla_std": 0.0474,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1018.2845,
+            "carbon_kg_stderr": 74.4603,
+            "sla_violation_fraction": 0.1496,
+            "sla_violation_fraction_stderr": 0.0053,
+            "unserved_fraction": 0.1496,
+            "unserved_fraction_stderr": 0.0053
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1203.3302,
+            "carbon_kg_stderr": 70.4594,
+            "sla_violation_fraction": 0.064,
+            "sla_violation_fraction_stderr": 0.0026,
+            "unserved_fraction": 0.064,
+            "unserved_fraction_stderr": 0.0026
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1034.4073,
+            "carbon_kg_stderr": 77.8676,
+            "sla_violation_fraction": 0.1748,
+            "sla_violation_fraction_stderr": 0.0034,
+            "unserved_fraction": 0.1748,
+            "unserved_fraction_stderr": 0.0034
+          }
+        ]
+      }
+    },
+    "dueling_iql": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 799.1805,
+        "carbon_kg_std": 89.276,
+        "sla_mean": 0.2136,
+        "sla_std": 0.0414,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 921.8634,
+            "carbon_kg_stderr": 58.6496,
+            "sla_violation_fraction": 0.1576,
+            "sla_violation_fraction_stderr": 0.0049,
+            "unserved_fraction": 0.1576,
+            "unserved_fraction_stderr": 0.0049
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 712.0128,
+            "carbon_kg_stderr": 39.4838,
+            "sla_violation_fraction": 0.2563,
+            "sla_violation_fraction_stderr": 0.0102,
+            "unserved_fraction": 0.2563,
+            "unserved_fraction_stderr": 0.0102
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 763.6652,
+            "carbon_kg_stderr": 45.7677,
+            "sla_violation_fraction": 0.2269,
+            "sla_violation_fraction_stderr": 0.0047,
+            "unserved_fraction": 0.2269,
+            "unserved_fraction_stderr": 0.0047
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 994.4575,
+        "carbon_kg_std": 12.9063,
+        "sla_mean": 0.1375,
+        "sla_std": 0.0059,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 997.5419,
+            "carbon_kg_stderr": 68.7433,
+            "sla_violation_fraction": 0.1434,
+            "sla_violation_fraction_stderr": 0.0021,
+            "unserved_fraction": 0.1434,
+            "unserved_fraction_stderr": 0.0021
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 977.3357,
+            "carbon_kg_stderr": 65.2944,
+            "sla_violation_fraction": 0.1397,
+            "sla_violation_fraction_stderr": 0.0014,
+            "unserved_fraction": 0.1397,
+            "unserved_fraction_stderr": 0.0014
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1008.4948,
+            "carbon_kg_stderr": 69.4453,
+            "sla_violation_fraction": 0.1295,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.1295,
+            "unserved_fraction_stderr": 0.0003
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 657.3119,
+        "carbon_kg_std": 74.4767,
+        "sla_mean": 0.2037,
+        "sla_std": 0.042,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 565.6675,
+            "carbon_kg_stderr": 41.066,
+            "sla_violation_fraction": 0.2529,
+            "sla_violation_fraction_stderr": 0.0192,
+            "unserved_fraction": 0.2529,
+            "unserved_fraction_stderr": 0.0192
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 748.0912,
+            "carbon_kg_stderr": 48.0393,
+            "sla_violation_fraction": 0.1502,
+            "sla_violation_fraction_stderr": 0.0153,
+            "unserved_fraction": 0.1502,
+            "unserved_fraction_stderr": 0.0153
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 658.1769,
+            "carbon_kg_stderr": 51.9922,
+            "sla_violation_fraction": 0.2079,
+            "sla_violation_fraction_stderr": 0.0091,
+            "unserved_fraction": 0.2079,
+            "unserved_fraction_stderr": 0.0091
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 1082.0192,
+        "carbon_kg_std": 108.423,
+        "sla_mean": 0.0362,
+        "sla_std": 0.0133,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 945.5733,
+            "carbon_kg_stderr": 60.3495,
+            "sla_violation_fraction": 0.0457,
+            "sla_violation_fraction_stderr": 0.0075,
+            "unserved_fraction": 0.0457,
+            "unserved_fraction_stderr": 0.0075
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1089.66,
+            "carbon_kg_stderr": 81.0084,
+            "sla_violation_fraction": 0.0455,
+            "sla_violation_fraction_stderr": 0.0042,
+            "unserved_fraction": 0.0455,
+            "unserved_fraction_stderr": 0.0042
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1210.8243,
+            "carbon_kg_stderr": 86.09,
+            "sla_violation_fraction": 0.0174,
+            "sla_violation_fraction_stderr": 0.0014,
+            "unserved_fraction": 0.0174,
+            "unserved_fraction_stderr": 0.0014
+          }
+        ]
+      }
+    },
+    "dueling_qmix": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 615.7813,
+        "carbon_kg_std": 9.6474,
+        "sla_mean": 0.3075,
+        "sla_std": 0.0339,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 604.0226,
+            "carbon_kg_stderr": 49.7061,
+            "sla_violation_fraction": 0.2606,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.2606,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 627.6529,
+            "carbon_kg_stderr": 40.7024,
+            "sla_violation_fraction": 0.3221,
+            "sla_violation_fraction_stderr": 0.0097,
+            "unserved_fraction": 0.3221,
+            "unserved_fraction_stderr": 0.0097
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 615.6684,
+            "carbon_kg_stderr": 44.361,
+            "sla_violation_fraction": 0.3397,
+            "sla_violation_fraction_stderr": 0.0047,
+            "unserved_fraction": 0.3397,
+            "unserved_fraction_stderr": 0.0047
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 883.8026,
+        "carbon_kg_std": 45.5938,
+        "sla_mean": 0.1945,
+        "sla_std": 0.0481,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 944.0008,
+            "carbon_kg_stderr": 63.8867,
+            "sla_violation_fraction": 0.1431,
+            "sla_violation_fraction_stderr": 0.003,
+            "unserved_fraction": 0.1431,
+            "unserved_fraction_stderr": 0.003
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 873.7117,
+            "carbon_kg_stderr": 52.2024,
+            "sla_violation_fraction": 0.1816,
+            "sla_violation_fraction_stderr": 0.0066,
+            "unserved_fraction": 0.1816,
+            "unserved_fraction_stderr": 0.0066
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 833.6953,
+            "carbon_kg_stderr": 57.8994,
+            "sla_violation_fraction": 0.2587,
+            "sla_violation_fraction_stderr": 0.0005,
+            "unserved_fraction": 0.2587,
+            "unserved_fraction_stderr": 0.0005
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 793.4195,
+        "carbon_kg_std": 261.6317,
+        "sla_mean": 0.1994,
+        "sla_std": 0.1803,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 508.1815,
+            "carbon_kg_stderr": 42.9028,
+            "sla_violation_fraction": 0.4374,
+            "sla_violation_fraction_stderr": 0.0021,
+            "unserved_fraction": 0.4374,
+            "unserved_fraction_stderr": 0.0021
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 731.9401,
+            "carbon_kg_stderr": 50.7695,
+            "sla_violation_fraction": 0.1598,
+            "sla_violation_fraction_stderr": 0.017,
+            "unserved_fraction": 0.1598,
+            "unserved_fraction_stderr": 0.017
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1140.137,
+            "carbon_kg_stderr": 82.4788,
+            "sla_violation_fraction": 0.0011,
+            "sla_violation_fraction_stderr": 0.0002,
+            "unserved_fraction": 0.0011,
+            "unserved_fraction_stderr": 0.0002
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 1115.0427,
+        "carbon_kg_std": 39.7397,
+        "sla_mean": 0.0119,
+        "sla_std": 0.0148,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1146.0453,
+            "carbon_kg_stderr": 78.0821,
+            "sla_violation_fraction": 0.0018,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.0018,
+            "unserved_fraction_stderr": 0.0003
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1058.9459,
+            "carbon_kg_stderr": 76.1054,
+            "sla_violation_fraction": 0.0329,
+            "sla_violation_fraction_stderr": 0.0011,
+            "unserved_fraction": 0.0329,
+            "unserved_fraction_stderr": 0.0011
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1140.137,
+            "carbon_kg_stderr": 82.4788,
+            "sla_violation_fraction": 0.0011,
+            "sla_violation_fraction_stderr": 0.0002,
+            "unserved_fraction": 0.0011,
+            "unserved_fraction_stderr": 0.0002
+          }
+        ]
+      }
+    },
+    "residual_qmix": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 701.5012,
+        "carbon_kg_std": 168.77,
+        "sla_mean": 0.2617,
+        "sla_std": 0.0956,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 875.348,
+            "carbon_kg_stderr": 63.954,
+            "sla_violation_fraction": 0.1829,
+            "sla_violation_fraction_stderr": 0.002,
+            "unserved_fraction": 0.1829,
+            "unserved_fraction_stderr": 0.002
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 756.2039,
+            "carbon_kg_stderr": 46.8516,
+            "sla_violation_fraction": 0.206,
+            "sla_violation_fraction_stderr": 0.0065,
+            "unserved_fraction": 0.206,
+            "unserved_fraction_stderr": 0.0065
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 472.9517,
+            "carbon_kg_stderr": 28.7628,
+            "sla_violation_fraction": 0.3962,
+            "sla_violation_fraction_stderr": 0.0146,
+            "unserved_fraction": 0.3962,
+            "unserved_fraction_stderr": 0.0146
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 999.3311,
+        "carbon_kg_std": 53.9138,
+        "sla_mean": 0.2441,
+        "sla_std": 0.1631,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1075.53,
+            "carbon_kg_stderr": 61.656,
+            "sla_violation_fraction": 0.4748,
+            "sla_violation_fraction_stderr": 0.0022,
+            "unserved_fraction": 0.4748,
+            "unserved_fraction_stderr": 0.0022
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 963.5447,
+            "carbon_kg_stderr": 68.1967,
+            "sla_violation_fraction": 0.1293,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.1293,
+            "unserved_fraction_stderr": 0.0003
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 958.9186,
+            "carbon_kg_stderr": 66.8981,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 780.1592,
+        "carbon_kg_std": 106.5199,
+        "sla_mean": 0.105,
+        "sla_std": 0.0656,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 633.4388,
+            "carbon_kg_stderr": 53.5663,
+            "sla_violation_fraction": 0.1931,
+            "sla_violation_fraction_stderr": 0.0079,
+            "unserved_fraction": 0.1931,
+            "unserved_fraction_stderr": 0.0079
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 823.9461,
+            "carbon_kg_stderr": 55.0032,
+            "sla_violation_fraction": 0.0861,
+            "sla_violation_fraction_stderr": 0.0101,
+            "unserved_fraction": 0.0861,
+            "unserved_fraction_stderr": 0.0101
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 883.0926,
+            "carbon_kg_stderr": 68.2529,
+            "sla_violation_fraction": 0.0359,
+            "sla_violation_fraction_stderr": 0.002,
+            "unserved_fraction": 0.0359,
+            "unserved_fraction_stderr": 0.002
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 965.7507,
+        "carbon_kg_std": 60.7254,
+        "sla_mean": 0.1033,
+        "sla_std": 0.0054,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1008.5108,
+            "carbon_kg_stderr": 64.2199,
+            "sla_violation_fraction": 0.0972,
+            "sla_violation_fraction_stderr": 0.0126,
+            "unserved_fraction": 0.0972,
+            "unserved_fraction_stderr": 0.0126
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 879.8723,
+            "carbon_kg_stderr": 64.7173,
+            "sla_violation_fraction": 0.1103,
+            "sla_violation_fraction_stderr": 0.0058,
+            "unserved_fraction": 0.1103,
+            "unserved_fraction_stderr": 0.0058
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1008.869,
+            "carbon_kg_stderr": 67.4156,
+            "sla_violation_fraction": 0.1025,
+            "sla_violation_fraction_stderr": 0.0042,
+            "unserved_fraction": 0.1025,
+            "unserved_fraction_stderr": 0.0042
+          }
+        ]
+      }
+    },
+    "qtran": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 686.4974,
+        "carbon_kg_std": 240.112,
+        "sla_mean": 0.3114,
+        "sla_std": 0.0371,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 442.0389,
+            "carbon_kg_stderr": 30.932,
+            "sla_violation_fraction": 0.359,
+            "sla_violation_fraction_stderr": 0.0125,
+            "unserved_fraction": 0.359,
+            "unserved_fraction_stderr": 0.0125
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 604.6172,
+            "carbon_kg_stderr": 40.5233,
+            "sla_violation_fraction": 0.2686,
+            "sla_violation_fraction_stderr": 0.0077,
+            "unserved_fraction": 0.2686,
+            "unserved_fraction_stderr": 0.0077
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1012.8362,
+            "carbon_kg_stderr": 62.1208,
+            "sla_violation_fraction": 0.3067,
+            "sla_violation_fraction_stderr": 0.0015,
+            "unserved_fraction": 0.3067,
+            "unserved_fraction_stderr": 0.0015
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 783.9726,
+        "carbon_kg_std": 76.2953,
+        "sla_mean": 0.2265,
+        "sla_std": 0.0339,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 828.0453,
+            "carbon_kg_stderr": 57.8228,
+            "sla_violation_fraction": 0.1813,
+            "sla_violation_fraction_stderr": 0.0014,
+            "unserved_fraction": 0.1813,
+            "unserved_fraction_stderr": 0.0014
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 676.6447,
+            "carbon_kg_stderr": 51.5409,
+            "sla_violation_fraction": 0.2353,
+            "sla_violation_fraction_stderr": 0.0019,
+            "unserved_fraction": 0.2353,
+            "unserved_fraction_stderr": 0.0019
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 847.2279,
+            "carbon_kg_stderr": 57.9116,
+            "sla_violation_fraction": 0.2629,
+            "sla_violation_fraction_stderr": 0.0022,
+            "unserved_fraction": 0.2629,
+            "unserved_fraction_stderr": 0.0022
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 732.3939,
+        "carbon_kg_std": 164.0618,
+        "sla_mean": 0.1791,
+        "sla_std": 0.0826,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 963.8963,
+            "carbon_kg_stderr": 57.8291,
+            "sla_violation_fraction": 0.0859,
+            "sla_violation_fraction_stderr": 0.0094,
+            "unserved_fraction": 0.0859,
+            "unserved_fraction_stderr": 0.0094
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 603.2503,
+            "carbon_kg_stderr": 45.7939,
+            "sla_violation_fraction": 0.1647,
+            "sla_violation_fraction_stderr": 0.0085,
+            "unserved_fraction": 0.1647,
+            "unserved_fraction_stderr": 0.0085
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 630.035,
+            "carbon_kg_stderr": 33.4994,
+            "sla_violation_fraction": 0.2867,
+            "sla_violation_fraction_stderr": 0.0314,
+            "unserved_fraction": 0.2867,
+            "unserved_fraction_stderr": 0.0314
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 1108.5228,
+        "carbon_kg_std": 12.294,
+        "sla_mean": 0.0195,
+        "sla_std": 0.0234,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1098.118,
+            "carbon_kg_stderr": 71.3591,
+            "sla_violation_fraction": 0.0059,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.0059,
+            "unserved_fraction_stderr": 0.0003
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1101.6621,
+            "carbon_kg_stderr": 74.7669,
+            "sla_violation_fraction": 0.0003,
+            "sla_violation_fraction_stderr": 0.0002,
+            "unserved_fraction": 0.0003,
+            "unserved_fraction_stderr": 0.0002
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1125.7883,
+            "carbon_kg_stderr": 78.2454,
+            "sla_violation_fraction": 0.0524,
+            "sla_violation_fraction_stderr": 0.001,
+            "unserved_fraction": 0.0524,
+            "unserved_fraction_stderr": 0.001
+          }
+        ]
+      }
+    },
+    "maven": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 868.6956,
+        "carbon_kg_std": 102.1081,
+        "sla_mean": 0.2479,
+        "sla_std": 0.0238,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 731.4943,
+            "carbon_kg_stderr": 54.5562,
+            "sla_violation_fraction": 0.2619,
+            "sla_violation_fraction_stderr": 0.0018,
+            "unserved_fraction": 0.2619,
+            "unserved_fraction_stderr": 0.0018
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 976.2956,
+            "carbon_kg_stderr": 65.2337,
+            "sla_violation_fraction": 0.2673,
+            "sla_violation_fraction_stderr": 0.0013,
+            "unserved_fraction": 0.2673,
+            "unserved_fraction_stderr": 0.0013
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 898.2969,
+            "carbon_kg_stderr": 60.4502,
+            "sla_violation_fraction": 0.2144,
+            "sla_violation_fraction_stderr": 0.0012,
+            "unserved_fraction": 0.2144,
+            "unserved_fraction_stderr": 0.0012
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 983.1479,
+        "carbon_kg_std": 59.9999,
+        "sla_mean": 0.2089,
+        "sla_std": 0.0221,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1027.6467,
+            "carbon_kg_stderr": 70.3302,
+            "sla_violation_fraction": 0.2287,
+            "sla_violation_fraction_stderr": 0.006,
+            "unserved_fraction": 0.2287,
+            "unserved_fraction_stderr": 0.006
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1023.4674,
+            "carbon_kg_stderr": 69.835,
+            "sla_violation_fraction": 0.1781,
+            "sla_violation_fraction_stderr": 0.0023,
+            "unserved_fraction": 0.1781,
+            "unserved_fraction_stderr": 0.0023
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 898.3295,
+            "carbon_kg_stderr": 60.4812,
+            "sla_violation_fraction": 0.22,
+            "sla_violation_fraction_stderr": 0.0017,
+            "unserved_fraction": 0.22,
+            "unserved_fraction_stderr": 0.0017
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 1093.6729,
+        "carbon_kg_std": 87.5763,
+        "sla_mean": 0.0891,
+        "sla_std": 0.0469,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 974.1958,
+            "carbon_kg_stderr": 83.8077,
+            "sla_violation_fraction": 0.1235,
+            "sla_violation_fraction_stderr": 0.0048,
+            "unserved_fraction": 0.1235,
+            "unserved_fraction_stderr": 0.0048
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1181.6662,
+            "carbon_kg_stderr": 83.4754,
+            "sla_violation_fraction": 0.1209,
+            "sla_violation_fraction_stderr": 0.006,
+            "unserved_fraction": 0.1209,
+            "unserved_fraction_stderr": 0.006
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1125.1567,
+            "carbon_kg_stderr": 76.8457,
+            "sla_violation_fraction": 0.0228,
+            "sla_violation_fraction_stderr": 0.0025,
+            "unserved_fraction": 0.0228,
+            "unserved_fraction_stderr": 0.0025
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 1193.6825,
+        "carbon_kg_std": 11.1045,
+        "sla_mean": 0.0819,
+        "sla_std": 0.0496,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1203.9849,
+            "carbon_kg_stderr": 80.7726,
+            "sla_violation_fraction": 0.1412,
+            "sla_violation_fraction_stderr": 0.0023,
+            "unserved_fraction": 0.1412,
+            "unserved_fraction_stderr": 0.0023
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1198.7957,
+            "carbon_kg_stderr": 89.001,
+            "sla_violation_fraction": 0.0848,
+            "sla_violation_fraction_stderr": 0.0069,
+            "unserved_fraction": 0.0848,
+            "unserved_fraction_stderr": 0.0069
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1178.2668,
+            "carbon_kg_stderr": 81.3236,
+            "sla_violation_fraction": 0.0198,
+            "sla_violation_fraction_stderr": 0.0002,
+            "unserved_fraction": 0.0198,
+            "unserved_fraction_stderr": 0.0002
+          }
+        ]
+      }
+    },
+    "gnn_qmix": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 639.7973,
+        "carbon_kg_std": 191.6647,
+        "sla_mean": 0.4628,
+        "sla_std": 0.1128,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 490.0322,
+            "carbon_kg_stderr": 31.9695,
+            "sla_violation_fraction": 0.5193,
+            "sla_violation_fraction_stderr": 0.0028,
+            "unserved_fraction": 0.5193,
+            "unserved_fraction_stderr": 0.0028
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 519.025,
+            "carbon_kg_stderr": 31.9686,
+            "sla_violation_fraction": 0.5638,
+            "sla_violation_fraction_stderr": 0.0065,
+            "unserved_fraction": 0.5638,
+            "unserved_fraction_stderr": 0.0065
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 910.3347,
+            "carbon_kg_stderr": 69.4067,
+            "sla_violation_fraction": 0.3053,
+            "sla_violation_fraction_stderr": 0.0136,
+            "unserved_fraction": 0.3053,
+            "unserved_fraction_stderr": 0.0136
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 1033.2454,
+        "carbon_kg_std": 34.5163,
+        "sla_mean": 0.2081,
+        "sla_std": 0.0362,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1080.9857,
+            "carbon_kg_stderr": 67.8674,
+            "sla_violation_fraction": 0.239,
+            "sla_violation_fraction_stderr": 0.0017,
+            "unserved_fraction": 0.239,
+            "unserved_fraction_stderr": 0.0017
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1018.1902,
+            "carbon_kg_stderr": 70.4583,
+            "sla_violation_fraction": 0.1573,
+            "sla_violation_fraction_stderr": 0.0018,
+            "unserved_fraction": 0.1573,
+            "unserved_fraction_stderr": 0.0018
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1000.5602,
+            "carbon_kg_stderr": 66.8875,
+            "sla_violation_fraction": 0.2281,
+            "sla_violation_fraction_stderr": 0.0033,
+            "unserved_fraction": 0.2281,
+            "unserved_fraction_stderr": 0.0033
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 1052.111,
+        "carbon_kg_std": 230.9042,
+        "sla_mean": 0.1345,
+        "sla_std": 0.1196,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 726.784,
+            "carbon_kg_stderr": 41.7328,
+            "sla_violation_fraction": 0.293,
+            "sla_violation_fraction_stderr": 0.0123,
+            "unserved_fraction": 0.293,
+            "unserved_fraction_stderr": 0.0123
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1239.2062,
+            "carbon_kg_stderr": 76.4435,
+            "sla_violation_fraction": 0.1064,
+            "sla_violation_fraction_stderr": 0.0023,
+            "unserved_fraction": 0.1064,
+            "unserved_fraction_stderr": 0.0023
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1190.3428,
+            "carbon_kg_stderr": 80.2894,
+            "sla_violation_fraction": 0.004,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.004,
+            "unserved_fraction_stderr": 0.0003
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 1209.2582,
+        "carbon_kg_std": 44.8684,
+        "sla_mean": 0.0533,
+        "sla_std": 0.0469,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1153.4475,
+            "carbon_kg_stderr": 78.5761,
+            "sla_violation_fraction": 0.1188,
+            "sla_violation_fraction_stderr": 0.0058,
+            "unserved_fraction": 0.1188,
+            "unserved_fraction_stderr": 0.0058
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1263.3099,
+            "carbon_kg_stderr": 80.2314,
+            "sla_violation_fraction": 0.0299,
+            "sla_violation_fraction_stderr": 0.0009,
+            "unserved_fraction": 0.0299,
+            "unserved_fraction_stderr": 0.0009
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1211.0171,
+            "carbon_kg_stderr": 77.497,
+            "sla_violation_fraction": 0.0113,
+            "sla_violation_fraction_stderr": 0.0002,
+            "unserved_fraction": 0.0113,
+            "unserved_fraction_stderr": 0.0002
+          }
+        ]
+      }
+    },
+    "roma_qmix": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 874.2755,
+        "carbon_kg_std": 54.11,
+        "sla_mean": 0.2957,
+        "sla_std": 0.0525,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 907.0937,
+            "carbon_kg_stderr": 57.8016,
+            "sla_violation_fraction": 0.3457,
+            "sla_violation_fraction_stderr": 0.0021,
+            "unserved_fraction": 0.3457,
+            "unserved_fraction_stderr": 0.0021
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 797.9993,
+            "carbon_kg_stderr": 57.2826,
+            "sla_violation_fraction": 0.3183,
+            "sla_violation_fraction_stderr": 0.0031,
+            "unserved_fraction": 0.3183,
+            "unserved_fraction_stderr": 0.0031
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 917.7334,
+            "carbon_kg_stderr": 64.3426,
+            "sla_violation_fraction": 0.2231,
+            "sla_violation_fraction_stderr": 0.0018,
+            "unserved_fraction": 0.2231,
+            "unserved_fraction_stderr": 0.0018
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 951.2463,
+        "carbon_kg_std": 80.0658,
+        "sla_mean": 0.2441,
+        "sla_std": 0.0638,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1030.2487,
+            "carbon_kg_stderr": 67.3947,
+            "sla_violation_fraction": 0.2271,
+            "sla_violation_fraction_stderr": 0.003,
+            "unserved_fraction": 0.2271,
+            "unserved_fraction_stderr": 0.003
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 841.4973,
+            "carbon_kg_stderr": 54.3397,
+            "sla_violation_fraction": 0.3294,
+            "sla_violation_fraction_stderr": 0.0021,
+            "unserved_fraction": 0.3294,
+            "unserved_fraction_stderr": 0.0021
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 981.9929,
+            "carbon_kg_stderr": 59.706,
+            "sla_violation_fraction": 0.1758,
+            "sla_violation_fraction_stderr": 0.0013,
+            "unserved_fraction": 0.1758,
+            "unserved_fraction_stderr": 0.0013
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 1131.9682,
+        "carbon_kg_std": 93.5383,
+        "sla_mean": 0.1223,
+        "sla_std": 0.0795,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1083.8103,
+            "carbon_kg_stderr": 77.3765,
+            "sla_violation_fraction": 0.085,
+            "sla_violation_fraction_stderr": 0.0017,
+            "unserved_fraction": 0.085,
+            "unserved_fraction_stderr": 0.0017
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1262.7464,
+            "carbon_kg_stderr": 91.5243,
+            "sla_violation_fraction": 0.0491,
+            "sla_violation_fraction_stderr": 0.0126,
+            "unserved_fraction": 0.0491,
+            "unserved_fraction_stderr": 0.0126
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1049.3478,
+            "carbon_kg_stderr": 72.3637,
+            "sla_violation_fraction": 0.2329,
+            "sla_violation_fraction_stderr": 0.0027,
+            "unserved_fraction": 0.2329,
+            "unserved_fraction_stderr": 0.0027
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 1083.9452,
+        "carbon_kg_std": 67.043,
+        "sla_mean": 0.0727,
+        "sla_std": 0.0805,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1118.6643,
+            "carbon_kg_stderr": 87.8585,
+            "sla_violation_fraction": 0.03,
+            "sla_violation_fraction_stderr": 0.0043,
+            "unserved_fraction": 0.03,
+            "unserved_fraction_stderr": 0.0043
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 990.1783,
+            "carbon_kg_stderr": 80.5903,
+            "sla_violation_fraction": 0.1855,
+            "sla_violation_fraction_stderr": 0.0092,
+            "unserved_fraction": 0.1855,
+            "unserved_fraction_stderr": 0.0092
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1142.993,
+            "carbon_kg_stderr": 75.1536,
+            "sla_violation_fraction": 0.0027,
+            "sla_violation_fraction_stderr": 0.0006,
+            "unserved_fraction": 0.0027,
+            "unserved_fraction_stderr": 0.0006
+          }
+        ]
+      }
+    },
+    "c51_iql": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 803.9134,
+        "carbon_kg_std": 5.7598,
+        "sla_mean": 0.4,
+        "sla_std": 0.0126,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 810.8262,
+            "carbon_kg_stderr": 79.3228,
+            "sla_violation_fraction": 0.4034,
+            "sla_violation_fraction_stderr": 0.0108,
+            "unserved_fraction": 0.4034,
+            "unserved_fraction_stderr": 0.0108
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 804.1884,
+            "carbon_kg_stderr": 81.4144,
+            "sla_violation_fraction": 0.3831,
+            "sla_violation_fraction_stderr": 0.0056,
+            "unserved_fraction": 0.3831,
+            "unserved_fraction_stderr": 0.0056
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 796.7257,
+            "carbon_kg_stderr": 77.5149,
+            "sla_violation_fraction": 0.4135,
+            "sla_violation_fraction_stderr": 0.0139,
+            "unserved_fraction": 0.4135,
+            "unserved_fraction_stderr": 0.0139
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 570.62,
+        "carbon_kg_std": 136.3145,
+        "sla_mean": 0.501,
+        "sla_std": 0.029,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 613.8904,
+            "carbon_kg_stderr": 65.3743,
+            "sla_violation_fraction": 0.4607,
+            "sla_violation_fraction_stderr": 0.0106,
+            "unserved_fraction": 0.4607,
+            "unserved_fraction_stderr": 0.0106
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 386.2942,
+            "carbon_kg_stderr": 27.4024,
+            "sla_violation_fraction": 0.5275,
+            "sla_violation_fraction_stderr": 0.0125,
+            "unserved_fraction": 0.5275,
+            "unserved_fraction_stderr": 0.0125
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 711.6753,
+            "carbon_kg_stderr": 73.2594,
+            "sla_violation_fraction": 0.5148,
+            "sla_violation_fraction_stderr": 0.0119,
+            "unserved_fraction": 0.5148,
+            "unserved_fraction_stderr": 0.0119
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 869.1154,
+        "carbon_kg_std": 100.464,
+        "sla_mean": 0.3086,
+        "sla_std": 0.0276,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 983.4666,
+            "carbon_kg_stderr": 95.9065,
+            "sla_violation_fraction": 0.2824,
+            "sla_violation_fraction_stderr": 0.0102,
+            "unserved_fraction": 0.2824,
+            "unserved_fraction_stderr": 0.0102
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 884.9628,
+            "carbon_kg_stderr": 61.2873,
+            "sla_violation_fraction": 0.3468,
+            "sla_violation_fraction_stderr": 0.0276,
+            "unserved_fraction": 0.3468,
+            "unserved_fraction_stderr": 0.0276
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 738.9167,
+            "carbon_kg_stderr": 69.4046,
+            "sla_violation_fraction": 0.2966,
+            "sla_violation_fraction_stderr": 0.0187,
+            "unserved_fraction": 0.2966,
+            "unserved_fraction_stderr": 0.0187
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 606.7424,
+        "carbon_kg_std": 94.7017,
+        "sla_mean": 0.4405,
+        "sla_std": 0.0194,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 482.5062,
+            "carbon_kg_stderr": 48.7642,
+            "sla_violation_fraction": 0.4148,
+            "sla_violation_fraction_stderr": 0.0181,
+            "unserved_fraction": 0.4148,
+            "unserved_fraction_stderr": 0.0181
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 712.1807,
+            "carbon_kg_stderr": 48.3832,
+            "sla_violation_fraction": 0.4448,
+            "sla_violation_fraction_stderr": 0.0349,
+            "unserved_fraction": 0.4448,
+            "unserved_fraction_stderr": 0.0349
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 625.5403,
+            "carbon_kg_stderr": 49.7422,
+            "sla_violation_fraction": 0.4618,
+            "sla_violation_fraction_stderr": 0.0214,
+            "unserved_fraction": 0.4618,
+            "unserved_fraction_stderr": 0.0214
+          }
+        ]
+      }
+    },
+    "maddpg_discrete": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 554.4235,
+        "carbon_kg_std": 32.0141,
+        "sla_mean": 0.3628,
+        "sla_std": 0.0301,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 577.7244,
+            "carbon_kg_stderr": 38.6016,
+            "sla_violation_fraction": 0.3498,
+            "sla_violation_fraction_stderr": 0.0097,
+            "unserved_fraction": 0.3498,
+            "unserved_fraction_stderr": 0.0097
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 576.3908,
+            "carbon_kg_stderr": 38.7736,
+            "sla_violation_fraction": 0.3343,
+            "sla_violation_fraction_stderr": 0.0091,
+            "unserved_fraction": 0.3343,
+            "unserved_fraction_stderr": 0.0091
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 509.1552,
+            "carbon_kg_stderr": 28.4801,
+            "sla_violation_fraction": 0.4044,
+            "sla_violation_fraction_stderr": 0.0176,
+            "unserved_fraction": 0.4044,
+            "unserved_fraction_stderr": 0.0176
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 890.8186,
+        "carbon_kg_std": 50.2911,
+        "sla_mean": 0.2101,
+        "sla_std": 0.0132,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 826.9282,
+            "carbon_kg_stderr": 62.6201,
+            "sla_violation_fraction": 0.193,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.193,
+            "unserved_fraction_stderr": 0.0003
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 895.7029,
+            "carbon_kg_stderr": 62.9669,
+            "sla_violation_fraction": 0.2124,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.2124,
+            "unserved_fraction_stderr": 0.0003
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 949.8248,
+            "carbon_kg_stderr": 65.4443,
+            "sla_violation_fraction": 0.225,
+            "sla_violation_fraction_stderr": 0.0007,
+            "unserved_fraction": 0.225,
+            "unserved_fraction_stderr": 0.0007
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 618.5605,
+        "carbon_kg_std": 29.6757,
+        "sla_mean": 0.2708,
+        "sla_std": 0.0733,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 607.9344,
+            "carbon_kg_stderr": 32.0074,
+            "sla_violation_fraction": 0.2748,
+            "sla_violation_fraction_stderr": 0.028,
+            "unserved_fraction": 0.2748,
+            "unserved_fraction_stderr": 0.028
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 659.0343,
+            "carbon_kg_stderr": 44.8183,
+            "sla_violation_fraction": 0.1791,
+            "sla_violation_fraction_stderr": 0.012,
+            "unserved_fraction": 0.1791,
+            "unserved_fraction_stderr": 0.012
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 588.7127,
+            "carbon_kg_stderr": 26.7108,
+            "sla_violation_fraction": 0.3585,
+            "sla_violation_fraction_stderr": 0.0324,
+            "unserved_fraction": 0.3585,
+            "unserved_fraction_stderr": 0.0324
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 914.0337,
+        "carbon_kg_std": 39.2739,
+        "sla_mean": 0.0777,
+        "sla_std": 0.005,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 964.5955,
+            "carbon_kg_stderr": 71.823,
+            "sla_violation_fraction": 0.0737,
+            "sla_violation_fraction_stderr": 0.0012,
+            "unserved_fraction": 0.0737,
+            "unserved_fraction_stderr": 0.0012
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 908.6599,
+            "carbon_kg_stderr": 67.0544,
+            "sla_violation_fraction": 0.0848,
+            "sla_violation_fraction_stderr": 0.0016,
+            "unserved_fraction": 0.0848,
+            "unserved_fraction_stderr": 0.0016
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 868.8458,
+            "carbon_kg_stderr": 62.5888,
+            "sla_violation_fraction": 0.0747,
+            "sla_violation_fraction_stderr": 0.0041,
+            "unserved_fraction": 0.0747,
+            "unserved_fraction_stderr": 0.0041
+          }
+        ]
+      }
+    },
+    "facmac_discrete": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 609.711,
+        "carbon_kg_std": 45.3794,
+        "sla_mean": 0.2598,
+        "sla_std": 0.0278,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 565.6735,
+            "carbon_kg_stderr": 46.6122,
+            "sla_violation_fraction": 0.2935,
+            "sla_violation_fraction_stderr": 0.004,
+            "unserved_fraction": 0.2935,
+            "unserved_fraction_stderr": 0.004
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 672.1582,
+            "carbon_kg_stderr": 46.7173,
+            "sla_violation_fraction": 0.2254,
+            "sla_violation_fraction_stderr": 0.006,
+            "unserved_fraction": 0.2254,
+            "unserved_fraction_stderr": 0.006
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 591.3013,
+            "carbon_kg_stderr": 49.6888,
+            "sla_violation_fraction": 0.2606,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.2606,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 977.9345,
+        "carbon_kg_std": 36.9168,
+        "sla_mean": 0.1288,
+        "sla_std": 0.0009,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1028.4527,
+            "carbon_kg_stderr": 69.1312,
+            "sla_violation_fraction": 0.1301,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.1301,
+            "unserved_fraction_stderr": 0.0003
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 964.0864,
+            "carbon_kg_stderr": 66.5151,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 941.2645,
+            "carbon_kg_stderr": 66.7056,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 575.2615,
+        "carbon_kg_std": 69.1744,
+        "sla_mean": 0.1935,
+        "sla_std": 0.0572,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 535.0113,
+            "carbon_kg_stderr": 37.3133,
+            "sla_violation_fraction": 0.2188,
+            "sla_violation_fraction_stderr": 0.0165,
+            "unserved_fraction": 0.2188,
+            "unserved_fraction_stderr": 0.0165
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 672.6044,
+            "carbon_kg_stderr": 47.8155,
+            "sla_violation_fraction": 0.1144,
+            "sla_violation_fraction_stderr": 0.0071,
+            "unserved_fraction": 0.1144,
+            "unserved_fraction_stderr": 0.0071
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 518.1689,
+            "carbon_kg_stderr": 34.4498,
+            "sla_violation_fraction": 0.2474,
+            "sla_violation_fraction_stderr": 0.0215,
+            "unserved_fraction": 0.2474,
+            "unserved_fraction_stderr": 0.0215
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 910.229,
+        "carbon_kg_std": 44.7237,
+        "sla_mean": 0.0217,
+        "sla_std": 0.0044,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 850.8568,
+            "carbon_kg_stderr": 68.4924,
+            "sla_violation_fraction": 0.0273,
+            "sla_violation_fraction_stderr": 0.0004,
+            "unserved_fraction": 0.0273,
+            "unserved_fraction_stderr": 0.0004
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 958.797,
+            "carbon_kg_stderr": 74.6793,
+            "sla_violation_fraction": 0.0166,
+            "sla_violation_fraction_stderr": 0.0001,
+            "unserved_fraction": 0.0166,
+            "unserved_fraction_stderr": 0.0001
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 921.0331,
+            "carbon_kg_stderr": 72.5893,
+            "sla_violation_fraction": 0.0213,
+            "sla_violation_fraction_stderr": 0.0002,
+            "unserved_fraction": 0.0213,
+            "unserved_fraction_stderr": 0.0002
+          }
+        ]
+      }
+    },
+    "masac_discrete": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 580.4681,
+        "carbon_kg_std": 6.7316,
+        "sla_mean": 0.32,
+        "sla_std": 0.0065,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 583.304,
+            "carbon_kg_stderr": 36.8871,
+            "sla_violation_fraction": 0.3278,
+            "sla_violation_fraction_stderr": 0.0168,
+            "unserved_fraction": 0.3278,
+            "unserved_fraction_stderr": 0.0168
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 571.1799,
+            "carbon_kg_stderr": 40.3821,
+            "sla_violation_fraction": 0.3203,
+            "sla_violation_fraction_stderr": 0.0126,
+            "unserved_fraction": 0.3203,
+            "unserved_fraction_stderr": 0.0126
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 586.9203,
+            "carbon_kg_stderr": 39.5375,
+            "sla_violation_fraction": 0.3119,
+            "sla_violation_fraction_stderr": 0.0147,
+            "unserved_fraction": 0.3119,
+            "unserved_fraction_stderr": 0.0147
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 938.8272,
+        "carbon_kg_std": 67.4601,
+        "sla_mean": 0.1625,
+        "sla_std": 0.0272,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1030.9101,
+            "carbon_kg_stderr": 70.7485,
+            "sla_violation_fraction": 0.1338,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.1338,
+            "unserved_fraction_stderr": 0.0003
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 871.1791,
+            "carbon_kg_stderr": 62.6457,
+            "sla_violation_fraction": 0.1991,
+            "sla_violation_fraction_stderr": 0.0005,
+            "unserved_fraction": 0.1991,
+            "unserved_fraction_stderr": 0.0005
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 914.3923,
+            "carbon_kg_stderr": 64.2473,
+            "sla_violation_fraction": 0.1546,
+            "sla_violation_fraction_stderr": 0.0006,
+            "unserved_fraction": 0.1546,
+            "unserved_fraction_stderr": 0.0006
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 514.6929,
+        "carbon_kg_std": 20.377,
+        "sla_mean": 0.3037,
+        "sla_std": 0.0439,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 513.4702,
+            "carbon_kg_stderr": 31.3534,
+            "sla_violation_fraction": 0.2935,
+            "sla_violation_fraction_stderr": 0.0217,
+            "unserved_fraction": 0.2935,
+            "unserved_fraction_stderr": 0.0217
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 490.3701,
+            "carbon_kg_stderr": 26.0591,
+            "sla_violation_fraction": 0.3619,
+            "sla_violation_fraction_stderr": 0.0257,
+            "unserved_fraction": 0.3619,
+            "unserved_fraction_stderr": 0.0257
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 540.2384,
+            "carbon_kg_stderr": 36.8882,
+            "sla_violation_fraction": 0.2558,
+            "sla_violation_fraction_stderr": 0.0224,
+            "unserved_fraction": 0.2558,
+            "unserved_fraction_stderr": 0.0224
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 972.6037,
+        "carbon_kg_std": 56.9294,
+        "sla_mean": 0.0492,
+        "sla_std": 0.0174,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 908.7142,
+            "carbon_kg_stderr": 67.6445,
+            "sla_violation_fraction": 0.0709,
+            "sla_violation_fraction_stderr": 0.0013,
+            "unserved_fraction": 0.0709,
+            "unserved_fraction_stderr": 0.0013
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 962.1216,
+            "carbon_kg_stderr": 78.6134,
+            "sla_violation_fraction": 0.0484,
+            "sla_violation_fraction_stderr": 0.0017,
+            "unserved_fraction": 0.0484,
+            "unserved_fraction_stderr": 0.0017
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1046.9752,
+            "carbon_kg_stderr": 91.0629,
+            "sla_violation_fraction": 0.0282,
+            "sla_violation_fraction_stderr": 0.0005,
+            "unserved_fraction": 0.0282,
+            "unserved_fraction_stderr": 0.0005
+          }
+        ]
+      }
+    },
+    "coma": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 761.0116,
+        "carbon_kg_std": 275.6953,
+        "sla_mean": 0.2253,
+        "sla_std": 0.1356,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 371.1378,
+            "carbon_kg_stderr": 36.3563,
+            "sla_violation_fraction": 0.4171,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.4171,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 952.6788,
+            "carbon_kg_stderr": 67.1272,
+            "sla_violation_fraction": 0.1305,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.1305,
+            "unserved_fraction_stderr": 0.0003
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 959.2182,
+            "carbon_kg_stderr": 66.8705,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 761.0398,
+        "carbon_kg_std": 275.715,
+        "sla_mean": 0.2253,
+        "sla_std": 0.1356,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 371.1378,
+            "carbon_kg_stderr": 36.3563,
+            "sla_violation_fraction": 0.4171,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.4171,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 952.7635,
+            "carbon_kg_stderr": 67.1604,
+            "sla_violation_fraction": 0.1305,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.1305,
+            "unserved_fraction_stderr": 0.0003
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 959.2182,
+            "carbon_kg_stderr": 66.8705,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 906.8364,
+        "carbon_kg_std": 273.1888,
+        "sla_mean": 0.0881,
+        "sla_std": 0.1233,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 520.6486,
+            "carbon_kg_stderr": 47.4544,
+            "sla_violation_fraction": 0.2625,
+            "sla_violation_fraction_stderr": 0.0008,
+            "unserved_fraction": 0.2625,
+            "unserved_fraction_stderr": 0.0008
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1090.3195,
+            "carbon_kg_stderr": 75.9396,
+            "sla_violation_fraction": 0.0019,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.0019,
+            "unserved_fraction_stderr": 0.0003
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1109.5412,
+            "carbon_kg_stderr": 75.9675,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 907.3917,
+        "carbon_kg_std": 273.5202,
+        "sla_mean": 0.088,
+        "sla_std": 0.1232,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 520.7095,
+            "carbon_kg_stderr": 47.4533,
+            "sla_violation_fraction": 0.2622,
+            "sla_violation_fraction_stderr": 0.0009,
+            "unserved_fraction": 0.2622,
+            "unserved_fraction_stderr": 0.0009
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1091.9245,
+            "carbon_kg_stderr": 75.774,
+            "sla_violation_fraction": 0.0017,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.0017,
+            "unserved_fraction_stderr": 0.0003
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1109.5412,
+            "carbon_kg_stderr": 75.9675,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      }
+    },
+    "happo_style": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 911.7423,
+        "carbon_kg_std": 62.2977,
+        "sla_mean": 0.1499,
+        "sla_std": 0.0267,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 823.7261,
+            "carbon_kg_stderr": 60.1661,
+            "sla_violation_fraction": 0.1875,
+            "sla_violation_fraction_stderr": 0.0006,
+            "unserved_fraction": 0.1875,
+            "unserved_fraction_stderr": 0.0006
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 952.3807,
+            "carbon_kg_stderr": 66.2067,
+            "sla_violation_fraction": 0.1339,
+            "sla_violation_fraction_stderr": 0.0009,
+            "unserved_fraction": 0.1339,
+            "unserved_fraction_stderr": 0.0009
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 959.1202,
+            "carbon_kg_stderr": 66.9057,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 951.9425,
+        "carbon_kg_std": 7.4957,
+        "sla_mean": 0.1423,
+        "sla_std": 0.0163,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 954.9725,
+            "carbon_kg_stderr": 66.1302,
+            "sla_violation_fraction": 0.1652,
+            "sla_violation_fraction_stderr": 0.0009,
+            "unserved_fraction": 0.1652,
+            "unserved_fraction_stderr": 0.0009
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 941.6302,
+            "carbon_kg_stderr": 66.5639,
+            "sla_violation_fraction": 0.1335,
+            "sla_violation_fraction_stderr": 0.0002,
+            "unserved_fraction": 0.1335,
+            "unserved_fraction_stderr": 0.0002
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 959.2248,
+            "carbon_kg_stderr": 66.8878,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 1149.3509,
+        "carbon_kg_std": 34.0678,
+        "sla_mean": 0.0085,
+        "sla_std": 0.0061,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1145.4259,
+            "carbon_kg_stderr": 76.9324,
+            "sla_violation_fraction": 0.0115,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.0115,
+            "unserved_fraction_stderr": 0.0003
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1109.7278,
+            "carbon_kg_stderr": 75.9934,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1192.8991,
+            "carbon_kg_stderr": 83.4908,
+            "sla_violation_fraction": 0.014,
+            "sla_violation_fraction_stderr": 0.0014,
+            "unserved_fraction": 0.014,
+            "unserved_fraction_stderr": 0.0014
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 1111.3863,
+        "carbon_kg_std": 2.4776,
+        "sla_mean": 0.0003,
+        "sla_std": 0.0005,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1114.8897,
+            "carbon_kg_stderr": 76.3239,
+            "sla_violation_fraction": 0.001,
+            "sla_violation_fraction_stderr": 0.0005,
+            "unserved_fraction": 0.001,
+            "unserved_fraction_stderr": 0.0005
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1109.6826,
+            "carbon_kg_stderr": 75.9769,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1109.5866,
+            "carbon_kg_stderr": 75.9752,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      }
+    },
+    "hatrpo_style": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 963.7333,
+        "carbon_kg_std": 6.5917,
+        "sla_mean": 0.134,
+        "sla_std": 0.0082,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 973.0545,
+            "carbon_kg_stderr": 66.7479,
+            "sla_violation_fraction": 0.1456,
+            "sla_violation_fraction_stderr": 0.0004,
+            "unserved_fraction": 0.1456,
+            "unserved_fraction_stderr": 0.0004
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 959.1813,
+            "carbon_kg_stderr": 66.9002,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 958.964,
+            "carbon_kg_stderr": 66.8973,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 929.4862,
+        "carbon_kg_std": 25.8455,
+        "sla_mean": 0.1407,
+        "sla_std": 0.0091,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 933.2987,
+            "carbon_kg_stderr": 64.7303,
+            "sla_violation_fraction": 0.1494,
+            "sla_violation_fraction_stderr": 0.0005,
+            "unserved_fraction": 0.1494,
+            "unserved_fraction_stderr": 0.0005
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 896.0984,
+            "carbon_kg_stderr": 63.6272,
+            "sla_violation_fraction": 0.1445,
+            "sla_violation_fraction_stderr": 0.0003,
+            "unserved_fraction": 0.1445,
+            "unserved_fraction_stderr": 0.0003
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 959.0614,
+            "carbon_kg_stderr": 66.8959,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 1065.1198,
+        "carbon_kg_std": 121.2845,
+        "sla_mean": 0.0915,
+        "sla_std": 0.1117,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 899.3948,
+            "carbon_kg_stderr": 64.7021,
+            "sla_violation_fraction": 0.2487,
+            "sla_violation_fraction_stderr": 0.0023,
+            "unserved_fraction": 0.2487,
+            "unserved_fraction_stderr": 0.0023
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1186.2749,
+            "carbon_kg_stderr": 79.9423,
+            "sla_violation_fraction": 0.0258,
+            "sla_violation_fraction_stderr": 0.0011,
+            "unserved_fraction": 0.0258,
+            "unserved_fraction_stderr": 0.0011
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1109.6898,
+            "carbon_kg_stderr": 75.9959,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 1110.9733,
+        "carbon_kg_std": 2.1389,
+        "sla_mean": 0.0,
+        "sla_std": 0.0,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1109.1954,
+            "carbon_kg_stderr": 75.9866,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1109.7428,
+            "carbon_kg_stderr": 75.9997,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1113.9816,
+            "carbon_kg_stderr": 76.6708,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      }
+    },
+    "offline_dt": {
+      "capacity_bound@penalty0.1": {
+        "carbon_kg_mean": 959.1108,
+        "carbon_kg_std": 0.1807,
+        "sla_mean": 0.1283,
+        "sla_std": 0.0001,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 958.9229,
+            "carbon_kg_stderr": 66.8987,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 959.3547,
+            "carbon_kg_stderr": 66.8622,
+            "sla_violation_fraction": 0.1285,
+            "sla_violation_fraction_stderr": 0.0001,
+            "unserved_fraction": 0.1285,
+            "unserved_fraction_stderr": 0.0001
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 959.0548,
+            "carbon_kg_stderr": 66.8914,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "capacity_bound@penalty1": {
+        "carbon_kg_mean": 958.9686,
+        "carbon_kg_std": 0.02,
+        "sla_mean": 0.1282,
+        "sla_std": 0.0,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 958.9532,
+            "carbon_kg_stderr": 66.8934,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 958.9969,
+            "carbon_kg_stderr": 66.8904,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 958.9557,
+            "carbon_kg_stderr": 66.8845,
+            "sla_violation_fraction": 0.1282,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.1282,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "slack@penalty0.1": {
+        "carbon_kg_mean": 1112.7794,
+        "carbon_kg_std": 4.3555,
+        "sla_mean": 0.0003,
+        "sla_std": 0.0004,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1109.5133,
+            "carbon_kg_stderr": 75.9403,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1118.9352,
+            "carbon_kg_stderr": 73.9898,
+            "sla_violation_fraction": 0.0009,
+            "sla_violation_fraction_stderr": 0.0006,
+            "unserved_fraction": 0.0009,
+            "unserved_fraction_stderr": 0.0006
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1109.8898,
+            "carbon_kg_stderr": 75.8827,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      },
+      "slack@penalty1": {
+        "carbon_kg_mean": 1114.5171,
+        "carbon_kg_std": 6.3979,
+        "sla_mean": 0.0006,
+        "sla_std": 0.0009,
+        "per_seed": [
+          {
+            "seed": 0,
+            "carbon_kg": 1109.4132,
+            "carbon_kg_stderr": 75.9356,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          },
+          {
+            "seed": 1,
+            "carbon_kg": 1123.5392,
+            "carbon_kg_stderr": 73.6861,
+            "sla_violation_fraction": 0.0019,
+            "sla_violation_fraction_stderr": 0.0009,
+            "unserved_fraction": 0.0019,
+            "unserved_fraction_stderr": 0.0009
+          },
+          {
+            "seed": 2,
+            "carbon_kg": 1110.5988,
+            "carbon_kg_stderr": 75.7227,
+            "sla_violation_fraction": 0.0,
+            "sla_violation_fraction_stderr": 0.0,
+            "unserved_fraction": 0.0,
+            "unserved_fraction_stderr": 0.0
+          }
+        ]
+      }
+    }
+  }
+}
