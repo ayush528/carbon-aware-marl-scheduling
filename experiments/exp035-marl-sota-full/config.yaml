@@ -1,0 +1,88 @@
+id: exp035-marl-sota-full
+title: "SOTA-capacity full MARL/NN sweep (all wired variants, 3 seeds, 12 eps, GPU-capable)"
+phase: "3-agents"
+seed: 42
+seeds: [0, 1, 2]
+
+# Real data only. Same demand/profile/window protocol as exp013/033.
+data:
+  - data/uk_regional_2024_tidy.csv
+  - data/uk_national_2023-12_2024-12.json
+  - docs/datasets/data-audit/downloads/AzureLLMInferenceTrace_code_1week.csv
+
+regions:
+  GB-London: 13
+  GB-SouthWales: 7
+  GB-NorthWestEngland: 3
+  GB-SouthScotland: 2
+
+fleets:
+  - name: capacity_bound
+    n_gpus: 25
+  - name: slack
+    n_gpus: 40
+
+sites:
+  gpu_idle_w: 72.0
+  gpu_peak_w: 713.0
+  pue: 1.1
+  tokens_per_gpu_second: 1000.0
+
+n_slots: 336
+deadline_slots: 8
+calibration_days: 28
+sla_penalties: [0.1, 1.0]
+hold_penalty_kg_per_kwh: 0.0
+cvar_alpha: 0.9
+cvar_weight: 1.0
+
+train_months: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+eval_months: [10, 11, 12]
+
+# Max stable budget for this machine (32-thread CPU, 22 GB RAM, RTX 5070 laptop).
+# Torch CUDA build installed (cu128) and code uses cuda automatically when available.
+# 3 seeds x 12 episodes balances robustness and completion on this PC.
+episodes: 12
+ppo_hidden: 32
+ppo_lr: 0.0003
+ppo_epochs: 4
+q_hidden: 64
+q_lr: 0.001
+torch_hidden: 64
+torch_lr: 0.0005
+batch_size: 64
+buffer_size: 8000
+warmup_steps: 300
+
+# Full wired set. HATRPO/HAPPO/FACMAC/MADDPG/MASAC/COMA/QTRAN/MAVEN/ROMA/GNN/C51/DT
+# are compact in-repo adaptations for this small discrete env (limited-budget),
+# reported as adaptations, not PyMARL2/EPyMARL paper-parity SOTA claims.
+variants:
+  - {name: ippo, family: ppo, centralized_critic: false}
+  - {name: mappo, family: ppo, centralized_critic: true}
+  - {name: ippo_cvar, family: ppo, centralized_critic: false, cvar: true}
+  - {name: gru_ippo, family: gru_ppo, centralized_critic: false}
+  - {name: gru_mappo, family: gru_ppo, centralized_critic: true}
+  - {name: transformer_ippo, family: transformer_ppo}
+  - {name: iql, family: qmix, mode: iql, qnet: mlp}
+  - {name: vdn, family: qmix, mode: vdn, qnet: mlp}
+  - {name: qmix, family: qmix, mode: qmix, qnet: mlp}
+  - {name: qplex, family: extra_q, mode: qplex, qnet: mlp}
+  - {name: wqmix, family: extra_q, mode: wqmix, qnet: mlp}
+  - {name: deepsets_qmix, family: extra_q, mode: deepsets_qmix, qnet: mlp}
+  - {name: attention_qmix, family: extra_q, mode: attention_qmix, qnet: mlp}
+  - {name: dueling_iql, family: extra_q, mode: iql, qnet: dueling}
+  - {name: dueling_qmix, family: extra_q, mode: qmix, qnet: dueling}
+  - {name: residual_qmix, family: extra_q, mode: qmix, qnet: residual}
+  - {name: qtran, family: qtran}
+  - {name: maven, family: maven}
+  - {name: gnn_qmix, family: gnn}
+  - {name: roma_qmix, family: roma}
+  - {name: c51_iql, family: c51}
+  - {name: maddpg_discrete, family: maddpg}
+  - {name: facmac_discrete, family: facmac}
+  - {name: masac_discrete, family: masac}
+  - {name: coma, family: coma}
+  - {name: happo_style, family: happo}
+  - {name: hatrpo_style, family: hatrpo}
+  - {name: offline_dt, family: offline_dt}

@@ -543,6 +543,13 @@ experiments:
   - id: exp034-marl-sota-capacity
     title: "SOTA-capacity MARL/NN sweep (best budget for this machine, 3 seeds)"
     phase: "3-agents"
+    status: superseded
+    tag: null
+    created: "2026-12-10"
+
+  - id: exp035-marl-sota-full
+    title: "SOTA-capacity full MARL/NN sweep (all wired variants, 3 seeds, GPU-capable)"
+    phase: "3-agents"
     status: running
     tag: null
     created: "2026-12-10"

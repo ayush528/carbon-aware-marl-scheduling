@@ -197,6 +197,23 @@ def _run_variant(
             **common,
         )
         return eval_actors(evaluate_discrete, actors)
+    if fam == "facmac":
+        from carbon_scheduling.rl.discrete_marl_torch import (
+            evaluate_discrete,
+            train_facmac_discrete,
+        )
+
+        actors, _hist = train_facmac_discrete(
+            factory,
+            state_dim=state_dim,
+            hidden=int(config["torch_hidden"]),
+            lr=float(config["torch_lr"]),
+            batch_size=int(config["batch_size"]),
+            buffer_size=int(config["buffer_size"]),
+            warmup_steps=int(config["warmup_steps"]),
+            **common,
+        )
+        return eval_actors(evaluate_discrete, actors)
     if fam == "masac":
         from carbon_scheduling.rl.discrete_marl_torch import evaluate_discrete, train_masac_discrete
 
@@ -219,6 +236,34 @@ def _run_variant(
             state_dim=state_dim,
             hidden=int(config["torch_hidden"]),
             lr=float(config["torch_lr"]),
+            **common,
+        )
+        return eval_actors(evaluate_discrete, actors)
+    if fam == "happo":
+        from carbon_scheduling.rl.discrete_marl_torch import (
+            evaluate_discrete,
+            train_happo_style_discrete,
+        )
+
+        actors, _hist = train_happo_style_discrete(
+            factory,
+            hidden=int(config["torch_hidden"]),
+            lr=float(config.get("ppo_lr", config["torch_lr"])),
+            epochs=int(config.get("ppo_epochs", 3)),
+            **common,
+        )
+        return eval_actors(evaluate_discrete, actors)
+    if fam == "hatrpo":
+        from carbon_scheduling.rl.discrete_marl_torch import (
+            evaluate_discrete,
+            train_hatrpo_style_discrete,
+        )
+
+        actors, _hist = train_hatrpo_style_discrete(
+            factory,
+            hidden=int(config["torch_hidden"]),
+            lr=float(config.get("ppo_lr", config["torch_lr"])),
+            epochs=int(config.get("ppo_epochs", 3)),
             **common,
         )
         return eval_actors(evaluate_discrete, actors)

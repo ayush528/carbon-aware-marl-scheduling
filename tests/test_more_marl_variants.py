@@ -150,3 +150,60 @@ def test_torch_marl_smoke():
     assert "carbon_kg" in evaluate_gnn(make_env(), net)
     agents, _ = train_c51_iql(lambda _ep: make_env(), batch_size=4, warmup_steps=1, **common)
     assert "carbon_kg" in evaluate_c51(make_env(), agents)
+
+def test_facmac_and_happo_smoke():
+    from carbon_scheduling.rl.discrete_marl_torch import (
+        evaluate_discrete,
+        train_facmac_discrete,
+        train_happo_style_discrete,
+    )
+
+    def factory(_ep: int):
+        return make_env()
+
+    env0 = factory(0)
+    actors, hist = train_facmac_discrete(
+        factory,
+        n_agents=env0.n_agents,
+        obs_dim=env0.obs_dim,
+        n_actions=env0.n_actions,
+        state_dim=env0.global_state_dim,
+        episodes=2,
+        seed=0,
+        hidden=8,
+        batch_size=4,
+        warmup_steps=4,
+        buffer_size=200,
+    )
+    out = evaluate_discrete(factory(0), actors)
+    assert len(hist) == 2
+    assert np.isfinite(out["carbon_kg"])
+
+    actors2, hist2 = train_happo_style_discrete(
+        factory,
+        n_agents=env0.n_agents,
+        obs_dim=env0.obs_dim,
+        n_actions=env0.n_actions,
+        episodes=2,
+        seed=0,
+        hidden=8,
+        epochs=2,
+    )
+    out2 = evaluate_discrete(factory(0), actors2)
+    assert len(hist2) == 2
+    assert np.isfinite(out2["carbon_kg"])
+
+    from carbon_scheduling.rl.discrete_marl_torch import train_hatrpo_style_discrete
+    actors3, hist3 = train_hatrpo_style_discrete(
+        factory,
+        n_agents=env0.n_agents,
+        obs_dim=env0.obs_dim,
+        n_actions=env0.n_actions,
+        episodes=2,
+        seed=0,
+        hidden=8,
+        epochs=2,
+    )
+    out3 = evaluate_discrete(factory(0), actors3)
+    assert len(hist3) == 2
+    assert np.isfinite(out3["carbon_kg"])

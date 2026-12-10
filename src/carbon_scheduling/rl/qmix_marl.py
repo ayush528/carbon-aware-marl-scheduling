@@ -248,10 +248,16 @@ def train_value_decomp(
                     else:
                         # Double-DQN action selection (online) with target evaluation.
                         next_sel = np.array(
-                            [int(np.argmax(qnets[i].q_values(trn.next_obs[i])[0])) for i in range(n_agents)]
+                            [
+                                int(np.argmax(qnets[i].q_values(trn.next_obs[i])[0]))
+                                for i in range(n_agents)
+                            ]
                         )
                         next_qs = np.array(
-                            [targets[i].q_values(trn.next_obs[i])[0, next_sel[i]] for i in range(n_agents)]
+                            [
+                                targets[i].q_values(trn.next_obs[i])[0, next_sel[i]]
+                                for i in range(n_agents)
+                            ]
                         )
                         if mode == "qmix":
                             y_tot_next, _ = target_mixer.forward(next_qs, trn.next_state)

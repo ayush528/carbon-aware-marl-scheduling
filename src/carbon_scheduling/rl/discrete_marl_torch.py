@@ -46,8 +46,11 @@ class Actor(nn.Module):
         super().__init__()
         self.net = MLP(obs_dim, n_actions, hidden)
 
-    def logits(self, obs):
+    def forward(self, obs):
         return self.net(obs)
+
+    def logits(self, obs):
+        return self.forward(obs)
 
     def probs(self, obs):
         return F.softmax(self.logits(obs), dim=-1)
@@ -133,6 +136,144 @@ def evaluate_discrete(
         obs, _rewards, done, truncated, _ = env.step(acts)
         done = bool(done or truncated)
     return env.summary()
+
+
+def train_facmac_discrete(
+    env_factory: Callable[[int], Any],
+    *,
+    n_agents: int,
+    obs_dim: int,
+    n_actions: int,
+    state_dim: int,
+    episodes: int,
+    seed: int = 0,
+    hidden: int = 64,
+    lr: float = 1e-3,
+    gamma: float = 0.99,
+    tau: float = 0.01,
+    batch_size: int = 32,
+    buffer_size: int = 10000,
+    warmup_steps: int = 200,
+) -> tuple[list[Actor], list[dict[str, Any]]]:
+    """FACMAC-style discrete adaptation (Gumbel-Softmax joint critic).
+
+    Actors output logits; Gumbel-Softmax relaxed actions feed a joint critic
+    Q_tot(s,a1..an). Actors maximize Q_tot through relaxed actions. Compact
+    discrete approximation (FACMAC was designed for continuous actions).
+    """
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed)
+    device = _device()
+    actors = [Actor(obs_dim, n_actions, hidden).to(device) for _ in range(n_agents)]
+    actors_t = [Actor(obs_dim, n_actions, hidden).to(device) for _ in range(n_agents)]
+    for t, a in zip(actors_t, actors, strict=False):
+        t.load_state_dict(a.state_dict())
+    joint_dim = state_dim + n_agents * n_actions
+    critic = MLP(joint_dim, 1, hidden).to(device)
+    critic_t = MLP(joint_dim, 1, hidden).to(device)
+    critic_t.load_state_dict(critic.state_dict())
+    opt_a = torch.optim.Adam([p for a in actors for p in a.parameters()], lr=lr)
+    opt_c = torch.optim.Adam(critic.parameters(), lr=lr)
+    replay = Replay(buffer_size)
+    history = []
+    for ep in range(episodes):
+        env = env_factory(ep)
+        obs, _ = env.reset()
+        state = env.global_state()
+        done = False
+        ep_return = 0.0
+        eps = max(0.05, 1.0 - ep / max(1, episodes))
+        while not done:
+            acts = []
+            for i in range(n_agents):
+                o = torch.tensor(obs[i], dtype=torch.float32, device=device).unsqueeze(0)
+                with torch.no_grad():
+                    logits = actors[i](o)
+                if rng.random() < eps:
+                    acts.append(int(rng.integers(0, n_actions)))
+                else:
+                    acts.append(int(logits.argmax(dim=-1).item()))
+            next_obs, rewards, done, truncated, _ = env.step(acts)
+            done_flag = bool(done or truncated)
+            next_state = state if done_flag else env.global_state()
+            replay.push(
+                Transition(
+                    np.array(obs),
+                    np.array(state),
+                    np.array(acts),
+                    np.asarray(rewards, dtype=np.float64),
+                    np.array(next_obs),
+                    np.array(next_state),
+                    float(done_flag),
+                )
+            )
+            obs, state = next_obs, next_state
+            ep_return += float(np.mean(rewards))
+            if len(replay) >= max(batch_size, warmup_steps):
+                batch = replay.sample(batch_size, rng)
+                obs_b = torch.tensor(
+                    np.array([b.obs for b in batch]), dtype=torch.float32, device=device
+                )
+                state_b = torch.tensor(
+                    np.array([b.state for b in batch]), dtype=torch.float32, device=device
+                )
+                act_b = torch.tensor(
+                    np.array([b.actions for b in batch]), dtype=torch.long, device=device
+                )
+                rew_b = torch.tensor(
+                    np.array([b.rewards for b in batch]), dtype=torch.float32, device=device
+                )
+                next_obs_b = torch.tensor(
+                    np.array([b.next_obs for b in batch]), dtype=torch.float32, device=device
+                )
+                next_state_b = torch.tensor(
+                    np.array([b.next_state for b in batch]), dtype=torch.float32, device=device
+                )
+                done_b = torch.tensor(
+                    np.array([b.done for b in batch]), dtype=torch.float32, device=device
+                )
+                with torch.no_grad():
+                    next_relaxed = [
+                        F.gumbel_softmax(actors_t[i](next_obs_b[:, i]), tau=1.0, hard=False)
+                        for i in range(n_agents)
+                    ]
+                    next_in = torch.cat([next_state_b] + next_relaxed, dim=-1)
+                    next_q = critic_t(next_in)
+                    y = (
+                        rew_b.mean(dim=1, keepdim=True)
+                        + gamma * (1 - done_b.unsqueeze(-1)) * next_q
+                    )
+                onehot = F.one_hot(act_b, num_classes=n_actions).float()
+                joint = torch.cat([state_b] + [onehot[:, i] for i in range(n_agents)], dim=-1)
+                q = critic(joint)
+                loss_c = F.mse_loss(q, y)
+                opt_c.zero_grad()
+                loss_c.backward()
+                torch.nn.utils.clip_grad_norm_(critic.parameters(), 1.0)
+                opt_c.step()
+                relaxed = [
+                    F.gumbel_softmax(actors[i](obs_b[:, i]), tau=1.0, hard=False)
+                    for i in range(n_agents)
+                ]
+                actor_loss = -critic(torch.cat([state_b] + relaxed, dim=-1)).mean()
+                ent = 0.0
+                for i in range(n_agents):
+                    p_i = F.softmax(actors[i](obs_b[:, i]), dim=-1)
+                    ent = ent + (-(p_i * torch.log(p_i + 1e-8)).sum(dim=-1).mean())
+                actor_loss = actor_loss - 0.01 * ent
+                opt_a.zero_grad()
+                actor_loss.backward()
+                torch.nn.utils.clip_grad_norm_([p for a in actors for p in a.parameters()], 1.0)
+                opt_a.step()
+                for tp, sp in zip(critic_t.parameters(), critic.parameters(), strict=False):
+                    tp.data.mul_(1 - tau).add_(tau * sp.data)
+                for i in range(n_agents):
+                    for tp, sp in zip(
+                        actors_t[i].parameters(), actors[i].parameters(), strict=False
+                    ):
+                        tp.data.mul_(1 - tau).add_(tau * sp.data)
+        history.append({"episode": ep, "episode_return": ep_return, **env.summary()})
+    return actors, history
 
 
 def train_maddpg_discrete(
@@ -545,6 +686,230 @@ def train_coma_discrete(
             {
                 "episode": ep,
                 "episode_return": float(rew_t.mean(dim=1).sum().item()),
+                **env.summary(),
+            }
+        )
+    return actors, history
+
+
+def train_happo_style_discrete(
+    env_factory: Callable[[int], Any],
+    *,
+    n_agents: int,
+    obs_dim: int,
+    n_actions: int,
+    episodes: int,
+    seed: int = 0,
+    hidden: int = 64,
+    lr: float = 3e-4,
+    gamma: float = 0.99,
+    clip: float = 0.2,
+    epochs: int = 4,
+) -> tuple[list[Actor], list[dict[str, Any]]]:
+    """HAPPO-style simplified baseline for discrete actions.
+
+    Compact adaptation (not the full HATRPO trust-region solver): sequential
+    per-agent PPO-clipped updates with a shared centralized value baseline.
+    """
+    torch.manual_seed(seed)
+    _ = np.random.default_rng(seed)
+    device = _device()
+    actors = [Actor(obs_dim, n_actions, hidden).to(device) for _ in range(n_agents)]
+    opts = [torch.optim.Adam(a.parameters(), lr=lr) for a in actors]
+    critic = MLP(n_agents * obs_dim, 1, hidden).to(device)
+    critic_opt = torch.optim.Adam(critic.parameters(), lr=lr)
+    history = []
+
+    for ep in range(episodes):
+        env = env_factory(ep)
+        obs, _ = env.reset()
+        obs_buf, act_buf, rew_buf, logp_buf, val_buf = [], [], [], [], []
+        done = False
+        while not done:
+            state_t = torch.tensor(
+                np.array(obs, dtype=np.float32).reshape(1, -1), dtype=torch.float32, device=device
+            )
+            with torch.no_grad():
+                v = float(critic(state_t).squeeze(-1).item())
+            acts, lps = [], []
+            for i, a in enumerate(actors):
+                o = torch.tensor(obs[i], dtype=torch.float32, device=device).unsqueeze(0)
+                logits = a(o)
+                dist = torch.distributions.Categorical(logits=logits)
+                act = dist.sample()
+                acts.append(int(act.item()))
+                lps.append(float(dist.log_prob(act).item()))
+            next_obs, rewards, done, truncated, _ = env.step(acts)
+            obs_buf.append(np.array(obs, dtype=np.float32))
+            act_buf.append(np.array(acts, dtype=np.int64))
+            rew_buf.append(float(np.mean(rewards)))
+            logp_buf.append(np.array(lps, dtype=np.float32))
+            val_buf.append(v)
+            obs = next_obs
+            done = bool(done or truncated)
+
+        if not obs_buf:
+            history.append({"episode": ep, "episode_return": 0.0, **env.summary()})
+            continue
+        obs_t = torch.tensor(np.array(obs_buf), dtype=torch.float32, device=device)
+        act_t = torch.tensor(np.array(act_buf), dtype=torch.long, device=device)
+        rew_t = torch.tensor(np.array(rew_buf), dtype=torch.float32, device=device)
+        old_logp_t = torch.tensor(np.array(logp_buf), dtype=torch.float32, device=device)
+        val_t = torch.tensor(np.array(val_buf), dtype=torch.float32, device=device)
+        ret = torch.zeros_like(rew_t)
+        g = 0.0
+        for t in reversed(range(len(rew_t))):
+            g = float(rew_t[t].item()) + gamma * g
+            ret[t] = g
+        adv = ret - val_t
+        adv = (adv - adv.mean()) / (adv.std() + 1e-8)
+        state_t_all = obs_t.reshape(obs_t.shape[0], -1)
+
+        for _ in range(epochs):
+            v_pred = critic(state_t_all).squeeze(-1)
+            critic_opt.zero_grad()
+            F.mse_loss(v_pred, ret).backward()
+            torch.nn.utils.clip_grad_norm_(critic.parameters(), 1.0)
+            critic_opt.step()
+            for i in range(n_agents):
+                logits = actors[i](obs_t[:, i, :])
+                dist = torch.distributions.Categorical(logits=logits)
+                logp = dist.log_prob(act_t[:, i])
+                ratio = torch.exp(logp - old_logp_t[:, i])
+                surr = torch.min(ratio * adv, torch.clamp(ratio, 1 - clip, 1 + clip) * adv)
+                ent = dist.entropy().mean()
+                loss = -surr.mean() - 0.01 * ent
+                opts[i].zero_grad()
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(actors[i].parameters(), 1.0)
+                opts[i].step()
+                with torch.no_grad():
+                    logits2 = actors[i](obs_t[:, i, :])
+                    dist2 = torch.distributions.Categorical(logits=logits2)
+                    old_logp_t[:, i] = dist2.log_prob(act_t[:, i])
+
+        history.append(
+            {
+                "episode": ep,
+                "episode_return": float(rew_t.sum().item()),
+                **env.summary(),
+            }
+        )
+    return actors, history
+
+
+def train_hatrpo_style_discrete(
+    env_factory: Callable[[int], Any],
+    *,
+    n_agents: int,
+    obs_dim: int,
+    n_actions: int,
+    episodes: int,
+    seed: int = 0,
+    hidden: int = 64,
+    lr: float = 3e-4,
+    gamma: float = 0.99,
+    kl_limit: float = 0.01,
+    epochs: int = 4,
+) -> tuple[list[Actor], list[dict[str, Any]]]:
+    """HATRPO-style simplified baseline for discrete actions.
+
+    Compact adaptation (not full conjugate-gradient HATRPO): sequential per-agent
+    updates with an adaptive KL penalty (trust-region inspired). Reported as a
+    small-env adaptation, not a paper-parity HATRPO implementation.
+    """
+    torch.manual_seed(seed)
+    _ = np.random.default_rng(seed)
+    device = _device()
+    actors = [Actor(obs_dim, n_actions, hidden).to(device) for _ in range(n_agents)]
+    opts = [torch.optim.Adam(a.parameters(), lr=lr) for a in actors]
+    critic = MLP(n_agents * obs_dim, 1, hidden).to(device)
+    critic_opt = torch.optim.Adam(critic.parameters(), lr=lr)
+    history = []
+    kl_coeffs = [1.0 for _ in range(n_agents)]
+
+    for ep in range(episodes):
+        env = env_factory(ep)
+        obs, _ = env.reset()
+        obs_buf, act_buf, rew_buf, oldp_buf, val_buf = [], [], [], [], []
+        done = False
+        while not done:
+            state_t = torch.tensor(
+                np.array(obs, dtype=np.float32).reshape(1, -1), dtype=torch.float32, device=device
+            )
+            with torch.no_grad():
+                v = float(critic(state_t).squeeze(-1).item())
+            acts, probs = [], []
+            for i, a in enumerate(actors):
+                o = torch.tensor(obs[i], dtype=torch.float32, device=device).unsqueeze(0)
+                with torch.no_grad():
+                    p = F.softmax(a(o), dim=-1)[0].cpu().numpy()
+                act = int(np.random.choice(len(p), p=p))
+                acts.append(act)
+                probs.append(p)
+            next_obs, rewards, done, truncated, _ = env.step(acts)
+            obs_buf.append(np.array(obs, dtype=np.float32))
+            act_buf.append(np.array(acts, dtype=np.int64))
+            rew_buf.append(float(np.mean(rewards)))
+            oldp_buf.append(np.array(probs, dtype=np.float32))
+            val_buf.append(v)
+            obs = next_obs
+            done = bool(done or truncated)
+
+        if not obs_buf:
+            history.append({"episode": ep, "episode_return": 0.0, **env.summary()})
+            continue
+        obs_t = torch.tensor(np.array(obs_buf), dtype=torch.float32, device=device)
+        act_t = torch.tensor(np.array(act_buf), dtype=torch.long, device=device)
+        rew_t = torch.tensor(np.array(rew_buf), dtype=torch.float32, device=device)
+        oldp_t = torch.tensor(np.array(oldp_buf), dtype=torch.float32, device=device)
+        val_t = torch.tensor(np.array(val_buf), dtype=torch.float32, device=device)
+        ret = torch.zeros_like(rew_t)
+        g = 0.0
+        for t in reversed(range(len(rew_t))):
+            g = float(rew_t[t].item()) + gamma * g
+            ret[t] = g
+        adv = ret - val_t
+        adv = (adv - adv.mean()) / (adv.std() + 1e-8)
+        state_t_all = obs_t.reshape(obs_t.shape[0], -1)
+
+        for _ in range(epochs):
+            v_pred = critic(state_t_all).squeeze(-1)
+            critic_opt.zero_grad()
+            F.mse_loss(v_pred, ret).backward()
+            torch.nn.utils.clip_grad_norm_(critic.parameters(), 1.0)
+            critic_opt.step()
+            for i in range(n_agents):
+                logits = actors[i](obs_t[:, i, :])
+                logp_all = F.log_softmax(logits, dim=-1)
+                p_all = logp_all.exp()
+                logp = logp_all.gather(-1, act_t[:, i].unsqueeze(-1)).squeeze(-1)
+                old_p = oldp_t[:, i].gather(-1, act_t[:, i].unsqueeze(-1)).squeeze(-1)
+                old_logp = torch.log(old_p + 1e-8)
+                ratio = torch.exp(logp - old_logp)
+                kl = (oldp_t[:, i] * (torch.log(oldp_t[:, i] + 1e-8) - logp_all)).sum(dim=-1).mean()
+                ent = (-(p_all * logp_all).sum(dim=-1)).mean()
+                loss = -(ratio * adv).mean() + kl_coeffs[i] * kl - 0.01 * ent
+                opts[i].zero_grad()
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(actors[i].parameters(), 1.0)
+                opts[i].step()
+                with torch.no_grad():
+                    logits2 = actors[i](obs_t[:, i, :])
+                    logp2 = F.log_softmax(logits2, dim=-1)
+                    kl_new = (oldp_t[:, i] * (torch.log(oldp_t[:, i] + 1e-8) - logp2)).sum(dim=-1)
+                    kl_after = float(kl_new.mean().item())
+                if kl_after > kl_limit * 1.5:
+                    kl_coeffs[i] *= 2.0
+                elif kl_after < kl_limit / 1.5:
+                    kl_coeffs[i] = max(0.1, kl_coeffs[i] / 2.0)
+                with torch.no_grad():
+                    oldp_t[:, i] = F.softmax(actors[i](obs_t[:, i, :]), dim=-1)
+
+        history.append(
+            {
+                "episode": ep,
+                "episode_return": float(rew_t.sum().item()),
                 **env.summary(),
             }
         )

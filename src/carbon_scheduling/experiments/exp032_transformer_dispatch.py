@@ -106,7 +106,8 @@ def _train_transformer(seed, *, train_weeks, eval_weeks, include_band, episodes,
         return _build_env(start, include_band=include_band, **common)
 
     env0 = _build_env(train_weeks[0], include_band=include_band, **common)
-    net = TransformerActorCritic(env0.obs_dim, env0.action_space, **{k:v for k,v in tr_cfg.items() if k!='lr'})
+    net_kwargs = {k: v for k, v in tr_cfg.items() if k != "lr"}
+    net = TransformerActorCritic(env0.obs_dim, env0.action_space, **net_kwargs)
     history = tr_train(
         factory, net, episodes=episodes, seed=seed, lr=float(tr_cfg.get("lr", 3e-4)), device="cpu"
     )
