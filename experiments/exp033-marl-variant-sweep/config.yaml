@@ -1,0 +1,86 @@
+id: exp033-marl-variant-sweep
+title: "Broad MARL/NN variant sweep on the multi-agent dispatch env (negative-result ablation)"
+phase: "3-agents"
+seed: 42
+seeds: [0]
+
+# Real data only. The demand profile is the real Azure week reused as a
+# disclosed profile (identical to exp012/013) so comparisons are like-for-like.
+data:
+  - data/uk_regional_2024_tidy.csv
+  - data/uk_national_2023-12_2024-12.json
+  - docs/datasets/data-audit/downloads/AzureLLMInferenceTrace_code_1week.csv
+
+regions:
+  GB-London: 13
+  GB-SouthWales: 7
+  GB-NorthWestEngland: 3
+  GB-SouthScotland: 2
+
+# Two fleets: capacity_bound stresses the SLA/carbon trade; slack makes service
+# feasible so any carbon difference is a real placement/timing difference.
+fleets:
+  - name: capacity_bound
+    n_gpus: 25
+  - name: slack
+    n_gpus: 40
+
+sites:
+  gpu_idle_w: 72.0
+  gpu_peak_w: 713.0
+  pue: 1.1
+  tokens_per_gpu_second: 1000.0
+
+n_slots: 336
+deadline_slots: 8
+calibration_days: 28
+# Parity price (carbon/SLA trade exists here per exp013). Full frontier was
+# explored in exp013; this sweep is an architecture ablation at the parity point.
+sla_penalties: [0.1]
+hold_penalty_kg_per_kwh: 0.0
+cvar_alpha: 0.9
+cvar_weight: 1.0
+
+train_months: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+eval_months: [10, 11, 12]
+
+# Modest but identical budget per family for a fair comparison (1 seed; recorded).
+episodes: 12
+ppo_hidden: 32
+ppo_lr: 0.0003
+ppo_epochs: 3
+q_hidden: 32
+q_lr: 0.001
+torch_hidden: 64
+torch_lr: 0.001
+batch_size: 32
+buffer_size: 5000
+warmup_steps: 200
+
+# Variants tested. "family" selects the implementation.
+variants:
+  - {name: ippo, family: ppo, centralized_critic: false}
+  - {name: mappo, family: ppo, centralized_critic: true}
+  - {name: ippo_cvar, family: ppo, centralized_critic: false, cvar: true}
+  - {name: gru_ippo, family: gru_ppo, centralized_critic: false}
+  - {name: gru_mappo, family: gru_ppo, centralized_critic: true}
+  - {name: transformer_ippo, family: transformer_ppo}
+  - {name: iql, family: qmix, mode: iql, qnet: mlp}
+  - {name: vdn, family: qmix, mode: vdn, qnet: mlp}
+  - {name: qmix, family: qmix, mode: qmix, qnet: mlp}
+  - {name: wqmix, family: extra_q, mode: wqmix, qnet: mlp}
+  - {name: qplex, family: extra_q, mode: qplex, qnet: mlp}
+  - {name: qtran, family: qtran}
+  - {name: deepsets_qmix, family: extra_q, mode: deepsets_qmix, qnet: mlp}
+  - {name: attention_qmix, family: extra_q, mode: attention_qmix, qnet: mlp}
+  - {name: gnn_qmix, family: gnn}
+  - {name: maven, family: maven}
+  - {name: roma_qmix, family: roma}
+  - {name: dueling_iql, family: extra_q, mode: iql, qnet: dueling}
+  - {name: dueling_qmix, family: extra_q, mode: qmix, qnet: dueling}
+  - {name: residual_qmix, family: extra_q, mode: qmix, qnet: residual}
+  - {name: c51_iql, family: c51}
+  - {name: maddpg_discrete, family: maddpg}
+  - {name: masac_discrete, family: masac}
+  - {name: coma, family: coma}
+  - {name: offline_dt, family: offline_dt}
