@@ -12,6 +12,7 @@ These are intentionally small baselines, not optimized SOTA implementations.
 from __future__ import annotations
 
 from collections.abc import Callable
+from typing import Any
 
 import numpy as np
 
@@ -73,7 +74,7 @@ class AttentionMixer:
         return q_tot, cache
 
     def grads(self, cache, dq_tot: float):
-        # coarse gradient (sufficient for exploratory run): update wq/bq and w2/b2/W/b by finite-ish local approx
+        # Coarse gradient (exploratory): update wq/bq and w2/b2/W/b by local approx.
         agent_qs, agent_feats, pooled, h, mix = cache
         grads = {k: np.zeros_like(v) for k, v in self.params.items()}
         grads["bq"][0] += dq_tot
@@ -152,7 +153,11 @@ def train_extra(
     buffer_size: int = 4000,
     target_tau: float = 0.01,
 ) -> tuple[list, object | None, list[dict]]:
-    """Supports mode in {iql,vdn,qmix,wqmix,qplex,deepsets_qmix,attention_qmix} and qnet_kind in {mlp,dueling,residual}."""
+    """Run extra value-decomposition variants.
+
+    mode in {iql,vdn,qmix,wqmix,qplex,deepsets_qmix,attention_qmix}
+    qnet_kind in {mlp,dueling,residual}
+    """
     rng = np.random.default_rng(seed)
     qnets = [make_qnet(qnet_kind, obs_dim, n_actions, hidden, seed + i) for i in range(n_agents)]
     targets = [make_qnet(qnet_kind, obs_dim, n_actions, hidden, seed + i) for i in range(n_agents)]

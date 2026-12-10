@@ -405,7 +405,10 @@ def run(config: dict[str, Any]) -> dict[str, Any]:
                 print(f"done {vname} {cell}", flush=True)
 
     return {
-        "claim": "Architecture sweep is a negative-result ablation: compare carbon ONLY at matched SLA/service; lower carbon with higher SLA is service shedding, not a win.",
+        "claim": (
+            "Architecture sweep is a negative-result ablation: compare carbon ONLY at "
+            "matched SLA/service; lower carbon with higher SLA is service shedding, not a win."
+        ),
         "train_weeks": len(train_weeks),
         "eval_weeks": len(eval_weeks),
         "seeds": seeds,

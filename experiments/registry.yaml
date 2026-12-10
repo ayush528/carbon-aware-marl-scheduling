@@ -528,12 +528,14 @@ experiments:
       caveat stated: carbon seasonality makes the guarantee approximate.
   - id: exp032-transformer-dispatch
     title: Causal Transformer PPO vs MLP PPO on held-out dispatch (model-capacity test)
-    status: planned
+    phase: "3-agents"
+    status: completed
     tag: null
+    created: "2026-12-10"
 
   - id: exp033-marl-variant-sweep
     title: "Broad MARL/NN variant sweep on multi-agent dispatch (negative-result ablation)"
     phase: "3-agents"
-    status: running
+    status: completed
     tag: null
     created: "2026-12-10"

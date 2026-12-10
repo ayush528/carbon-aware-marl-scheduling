@@ -1,4 +1,7 @@
-"""Additional torch MARL variants (exploratory): QTRAN-style, MAVEN-style latent, distributional (C51) value-decomp."""
+"""Additional torch MARL variants (exploratory).
+
+Includes QTRAN-style and MAVEN-style latent variants.
+"""
 
 from __future__ import annotations
 
