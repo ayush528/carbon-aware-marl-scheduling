@@ -1,0 +1,49 @@
+id: exp032-transformer-dispatch
+title: "Causal Transformer PPO vs MLP PPO on held-out dispatch (model-capacity test)"
+phase: "3-agents"
+seed: 42
+seeds: [0, 1, 2, 3, 4]
+data:
+  - data/uk_regional_2024_tidy.csv
+  - data/uk_national_2023-12_2024-12.json
+  - docs/datasets/data-audit/downloads/AzureLLMInferenceTrace_code_1week.csv
+
+regions:
+  GB-London: 13
+  GB-SouthWales: 7
+  GB-NorthWestEngland: 3
+  GB-SouthScotland: 2
+
+sites:
+  n_gpus: 25
+  gpu_idle_w: 72.0
+  gpu_peak_w: 713.0
+  pue: 1.1
+  tokens_per_gpu_second: 1000.0
+
+n_slots: 336
+deadline_slots: 8
+calibration_days: 28
+sla_penalty_kg_per_kwh: 1.0
+hold_penalty_kg_per_kwh: 0.05
+
+train_months: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+eval_months: [10, 11, 12]
+
+lam_grid: [0.0, 0.5, 1.0, 2.0]
+
+# MLP (existing)
+hidden: 32
+lr: 0.003
+big_mlp_lr: 0.001
+episodes: 150
+
+# Causal Transformer (new, PyTorch). Small enough for CPU.
+transformer:
+  d_model: 64
+  n_heads: 4
+  n_layers: 2
+  ff_dim: 128
+  context: 48
+  dropout: 0.0
+  lr: 0.0003

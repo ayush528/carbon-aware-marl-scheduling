@@ -526,3 +526,7 @@ experiments:
       at most ~1.3% of objective. A one-sided split-conformal lower bound on next
       week's paired saving is reported beside the mean, with the exchangeability
       caveat stated: carbon seasonality makes the guarantee approximate.
+  - id: exp032-transformer-dispatch
+    title: Causal Transformer PPO vs MLP PPO on held-out dispatch (model-capacity test)
+    status: planned
+    tag: null
