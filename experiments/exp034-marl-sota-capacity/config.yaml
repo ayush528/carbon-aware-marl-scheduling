@@ -1,0 +1,81 @@
+id: exp034-marl-sota-capacity
+title: "SOTA-capacity MARL/NN sweep (3 seeds, 16 eps, parity+obligation penalties)"
+phase: "3-agents"
+seed: 42
+seeds: [0, 1, 2]
+
+# Real data only. Same demand/profile/window protocol as exp013/033.
+data:
+  - data/uk_regional_2024_tidy.csv
+  - data/uk_national_2023-12_2024-12.json
+  - docs/datasets/data-audit/downloads/AzureLLMInferenceTrace_code_1week.csv
+
+regions:
+  GB-London: 13
+  GB-SouthWales: 7
+  GB-NorthWestEngland: 3
+  GB-SouthScotland: 2
+
+# Two fleets: capacity_bound stresses the SLA/carbon trade; slack makes service
+# feasible so any carbon difference is a real placement/timing difference.
+fleets:
+  - name: capacity_bound
+    n_gpus: 25
+  - name: slack
+    n_gpus: 40
+
+sites:
+  gpu_idle_w: 72.0
+  gpu_peak_w: 713.0
+  pue: 1.1
+  tokens_per_gpu_second: 1000.0
+
+n_slots: 336
+deadline_slots: 8
+calibration_days: 28
+# Parity (0.1) and service-obligation (1.0) prices.
+sla_penalties: [0.1, 1.0]
+hold_penalty_kg_per_kwh: 0.0
+cvar_alpha: 0.9
+cvar_weight: 1.0
+
+train_months: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+eval_months: [10, 11, 12]
+
+# Max stable budget for this machine (32-thread CPU, 22 GB RAM, RTX 5070 laptop;
+# torch in .venv is CPU). 3 seeds x 16 episodes x 2 penalties x 2 fleets.
+episodes: 16
+ppo_hidden: 32
+ppo_lr: 0.0003
+ppo_epochs: 4
+q_hidden: 64
+q_lr: 0.001
+torch_hidden: 64
+torch_lr: 0.0005
+batch_size: 64
+buffer_size: 8000
+warmup_steps: 300
+
+# Representative strong variant set (all families, strongest per family).
+variants:
+  - {name: ippo, family: ppo, centralized_critic: false}
+  - {name: mappo, family: ppo, centralized_critic: true}
+  - {name: ippo_cvar, family: ppo, centralized_critic: false, cvar: true}
+  - {name: gru_ippo, family: gru_ppo, centralized_critic: false}
+  - {name: gru_mappo, family: gru_ppo, centralized_critic: true}
+  - {name: transformer_ippo, family: transformer_ppo}
+  - {name: iql, family: qmix, mode: iql, qnet: mlp}
+  - {name: vdn, family: qmix, mode: vdn, qnet: mlp}
+  - {name: qmix, family: qmix, mode: qmix, qnet: mlp}
+  - {name: qplex, family: extra_q, mode: qplex, qnet: mlp}
+  - {name: wqmix, family: extra_q, mode: wqmix, qnet: mlp}
+  - {name: qtran, family: qtran}
+  - {name: maven, family: maven}
+  - {name: gnn_qmix, family: gnn}
+  - {name: attention_qmix, family: extra_q, mode: attention_qmix, qnet: mlp}
+  - {name: roma_qmix, family: roma}
+  - {name: c51_iql, family: c51}
+  - {name: maddpg_discrete, family: maddpg}
+  - {name: masac_discrete, family: masac}
+  - {name: coma, family: coma}
+  - {name: offline_dt, family: offline_dt}

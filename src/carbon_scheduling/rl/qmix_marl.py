@@ -25,23 +25,26 @@ def _relu(x):
 
 
 class QNet:
-    def __init__(self, obs_dim: int, n_actions: int, hidden: int = 32, seed: int = 0):
+    def __init__(self, obs_dim: int, n_actions: int, hidden: int = 64, seed: int = 0):
         rng = np.random.default_rng(seed)
         self.obs_dim = obs_dim
         self.n_actions = n_actions
         self.hidden = hidden
         self.params = {
-            "W1": rng.normal(0.0, np.sqrt(2.0 / obs_dim), (hidden, obs_dim)),
+            "W1": rng.normal(0.0, np.sqrt(2.0 / max(1, obs_dim)), (hidden, obs_dim)),
             "b1": np.zeros(hidden),
-            "W2": rng.normal(0.0, 0.01, (n_actions, hidden)),
-            "b2": np.zeros(n_actions),
+            "W2": rng.normal(0.0, np.sqrt(2.0 / max(1, hidden)), (hidden, hidden)),
+            "b2": np.zeros(hidden),
+            "W3": rng.normal(0.0, 0.01, (n_actions, hidden)),
+            "b3": np.zeros(n_actions),
         }
 
     def forward(self, obs: np.ndarray):
         x = np.atleast_2d(np.asarray(obs, dtype=np.float64))
-        z = _relu(x @ self.params["W1"].T + self.params["b1"])
-        q = z @ self.params["W2"].T + self.params["b2"]
-        return q, x, z
+        z1 = _relu(x @ self.params["W1"].T + self.params["b1"])
+        z2 = _relu(z1 @ self.params["W2"].T + self.params["b2"])
+        q = z2 @ self.params["W3"].T + self.params["b3"]
+        return q, x, z1, z2
 
     def q_values(self, obs: np.ndarray) -> np.ndarray:
         return self.forward(obs)[0]
@@ -54,18 +57,23 @@ class QNet:
 
     def grads_for_action(self, obs: np.ndarray, action: int, dq: float) -> dict[str, np.ndarray]:
         # d loss / d params for q(obs,action) contribution where loss uses dq=dL/dq_a
-        q, x, z = self.forward(obs)
+        _q, x, z1, z2 = self.forward(obs)
         x = x[0]
-        z = z[0]
+        z1 = z1[0]
+        z2 = z2[0]
         grads = {k: np.zeros_like(v) for k, v in self.params.items()}
         da = np.zeros(self.n_actions)
         da[action] = dq
-        grads["W2"] += da[:, None] * z[None, :]
-        grads["b2"] += da
-        dz = self.params["W2"].T @ da
-        dz = dz * (z > 0)
-        grads["W1"] += dz[:, None] * x[None, :]
-        grads["b1"] += dz
+        grads["W3"] += da[:, None] * z2[None, :]
+        grads["b3"] += da
+        dz2 = self.params["W3"].T @ da
+        dz2 = dz2 * (z2 > 0)
+        grads["W2"] += dz2[:, None] * z1[None, :]
+        grads["b2"] += dz2
+        dz1 = self.params["W2"].T @ dz2
+        dz1 = dz1 * (z1 > 0)
+        grads["W1"] += dz1[:, None] * x[None, :]
+        grads["b1"] += dz1
         return grads
 
     def copy_from(self, other: QNet):
@@ -203,9 +211,9 @@ def train_value_decomp(
         state = env.global_state()
         done = False
         ep_return = 0.0
-        eps = epsilon_end + (epsilon_start - epsilon_end) * max(
-            0.0, 1.0 - ep / max(1, epsilon_decay_episodes)
-        )
+        td_errors: list[float] = []
+        frac = min(1.0, ep / max(1, epsilon_decay_episodes))
+        eps = epsilon_start + (epsilon_end - epsilon_start) * frac
         while not done:
             actions = [qn.act(obs[i], rng, eps) for i, qn in enumerate(qnets)]
             next_obs, rewards, done, truncated, _ = env.step(actions)
@@ -228,15 +236,22 @@ def train_value_decomp(
 
             if len(buffer) >= batch_size:
                 batch = [buffer[j] for j in rng.integers(0, len(buffer), size=batch_size)]
-                # compute targets
-                td_errors = []
+                q_grads = [{k: np.zeros_like(v) for k, v in q.params.items()} for q in qnets]
+                mix_grads = (
+                    {k: np.zeros_like(v) for k, v in mixer.params.items()}
+                    if mixer is not None
+                    else None
+                )
                 for trn in batch:
-                    # target
                     if trn.done:
                         y = float(np.mean(trn.rewards))
                     else:
+                        # Double-DQN action selection (online) with target evaluation.
+                        next_sel = np.array(
+                            [int(np.argmax(qnets[i].q_values(trn.next_obs[i])[0])) for i in range(n_agents)]
+                        )
                         next_qs = np.array(
-                            [targets[i].q_values(trn.next_obs[i])[0].max() for i in range(n_agents)]
+                            [targets[i].q_values(trn.next_obs[i])[0, next_sel[i]] for i in range(n_agents)]
                         )
                         if mode == "qmix":
                             y_tot_next, _ = target_mixer.forward(next_qs, trn.next_state)
@@ -258,46 +273,52 @@ def train_value_decomp(
                         q_tot = float(qs.mean())
                         cache = None
                     td = q_tot - y
-                    td_errors.append(td)
-                    # grads
+                    td_errors.append(float(td))
+                    dq_tot = 2.0 * td / batch_size
                     if mode == "qmix":
-                        mixer_grads, dqs = mixer.grads(cache, 2.0 * td / batch_size)
-                        for k in mixer.params:
-                            mixer.params[k] -= 0.0  # updated via Adam below
-                        # accumulate via Adam step manually: apply grads
-                        # easier: use per-step Adam with scaled grads
-                        mixer_opt.step(mixer.params, {k: g for k, g in mixer_grads.items()})
+                        mg, dqs = mixer.grads(cache, dq_tot)
+                        for k in mix_grads:
+                            mix_grads[k] += mg[k]
                     elif mode == "vdn":
-                        dqs = np.full(n_agents, 2.0 * td / batch_size)
+                        dqs = np.ones(n_agents) * dq_tot
                     else:
-                        dqs = np.full(n_agents, 2.0 * td / (batch_size * n_agents))
+                        dqs = np.ones(n_agents) * (dq_tot / n_agents)
+
                     for i in range(n_agents):
-                        grads = qnets[i].grads_for_action(
-                            trn.obs[i], int(trn.actions[i]), float(dqs[i])
-                        )
-                        opts[i].step(qnets[i].params, grads)
-                # soft update targets
+                        grads = qnets[i].grads_for_action(trn.obs[i], trn.actions[i], float(dqs[i]))
+                        for k in q_grads[i]:
+                            q_grads[i][k] += grads[k]
+
+                for i in range(n_agents):
+                    for k in q_grads[i]:
+                        np.clip(q_grads[i][k], -5.0, 5.0, out=q_grads[i][k])
+                    opts[i].step(qnets[i].params, q_grads[i])
+                if mixer is not None:
+                    for k in mix_grads:
+                        np.clip(mix_grads[k], -5.0, 5.0, out=mix_grads[k])
+                    mixer_opt.step(mixer.params, mix_grads)
+
                 for i in range(n_agents):
                     _polyak(targets[i].params, qnets[i].params, target_tau)
                 if mixer is not None:
                     _polyak(target_mixer.params, mixer.params, target_tau)
 
-        record = {
-            "episode": ep,
-            "episode_return": ep_return,
-            "epsilon": eps,
-            "buffer": len(buffer),
-            **env.summary(),
-        }
-        history.append(record)
-        if log is not None:
-            log(record)
+        history.append(
+            {
+                "episode": ep,
+                "episode_return": ep_return,
+                "epsilon": eps,
+                "mean_td_error": float(np.mean(np.abs(td_errors))) if td_errors else 0.0,
+                **env.summary(),
+            }
+        )
+        if log:
+            log(history[-1])
     return qnets, mixer, history
 
 
 def evaluate_value_decomp(env, qnets: list[QNet]) -> dict[str, float]:
     obs, _ = env.reset()
-    np.random.default_rng(0)
     done = False
     while not done:
         actions = [int(np.argmax(qn.q_values(obs[i])[0])) for i, qn in enumerate(qnets)]

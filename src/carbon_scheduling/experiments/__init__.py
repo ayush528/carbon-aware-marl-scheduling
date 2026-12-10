@@ -40,6 +40,7 @@ from carbon_scheduling.experiments.exp030_deferral_head_to_head import run as ex
 from carbon_scheduling.experiments.exp031_demand_robustness import run as exp031
 from carbon_scheduling.experiments.exp032_transformer_dispatch import run as exp032
 from carbon_scheduling.experiments.exp033_marl_variant_sweep import run as exp033
+from carbon_scheduling.experiments.exp034_marl_sota_capacity import run as exp034
 
 REGISTRY: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "exp001-uk-carbon-baseline": exp001,
@@ -73,4 +74,5 @@ REGISTRY: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "exp031-demand-robustness": exp031,
     "exp032-transformer-dispatch": exp032,
     "exp033-marl-variant-sweep": exp033,
+    "exp034-marl-sota-capacity": exp034,
 }
