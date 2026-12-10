@@ -1,0 +1,543 @@
+{
+  "window": {
+    "n_slots": 336,
+    "slot_minutes": 30,
+    "calibration_days": 28,
+    "deadline_slots": 8
+  },
+  "episodes": {
+    "train_weeks": [
+      "2024-02-05",
+      "2024-02-12",
+      "2024-02-19",
+      "2024-02-26",
+      "2024-03-04",
+      "2024-03-11",
+      "2024-03-18",
+      "2024-03-25",
+      "2024-04-01",
+      "2024-04-08",
+      "2024-04-15",
+      "2024-04-22",
+      "2024-04-29",
+      "2024-05-06",
+      "2024-05-13",
+      "2024-05-20",
+      "2024-05-27",
+      "2024-06-03",
+      "2024-06-17",
+      "2024-07-01",
+      "2024-07-15",
+      "2024-07-22",
+      "2024-07-29",
+      "2024-08-05",
+      "2024-08-12",
+      "2024-08-19",
+      "2024-08-26",
+      "2024-09-02",
+      "2024-09-09",
+      "2024-09-16",
+      "2024-09-23",
+      "2024-09-30"
+    ],
+    "eval_weeks": [
+      "2024-10-07",
+      "2024-10-14",
+      "2024-10-21",
+      "2024-10-28",
+      "2024-11-04",
+      "2024-11-11",
+      "2024-11-18",
+      "2024-11-25",
+      "2024-12-02",
+      "2024-12-09",
+      "2024-12-16",
+      "2024-12-23"
+    ],
+    "n_train": 32,
+    "n_eval": 12,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "episodes_per_seed": 150,
+    "demand_source": "one real Azure LLM week, reused (identical for all policies)"
+  },
+  "baselines": {
+    "run_now": {
+      "carbon_kg": 958.8401,
+      "carbon_kg_stderr": 66.9101,
+      "unserved_fraction": 0.1282,
+      "sla_violation_fraction": 0.1282,
+      "n_weeks": 12,
+      "carbon_vs_run_now_pct": 0.0
+    },
+    "band_aware": {
+      "carbon_kg": 958.9137,
+      "carbon_kg_stderr": 66.9028,
+      "unserved_fraction": 0.1282,
+      "sla_violation_fraction": 0.1282,
+      "n_weeks": 12,
+      "carbon_vs_run_now_pct": 0.0077
+    },
+    "defer": {
+      "carbon_kg": 929.9316,
+      "carbon_kg_stderr": 66.6602,
+      "unserved_fraction": 0.2311,
+      "sla_violation_fraction": 0.2311,
+      "n_weeks": 12,
+      "carbon_vs_run_now_pct": -3.0149
+    }
+  },
+  "per_seed": {
+    "ppo_mlp_band_32": [
+      {
+        "carbon_kg": 958.8614,
+        "carbon_kg_stderr": 66.9095,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 0
+      },
+      {
+        "carbon_kg": 958.8614,
+        "carbon_kg_stderr": 66.9095,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 1
+      },
+      {
+        "carbon_kg": 958.9137,
+        "carbon_kg_stderr": 66.9028,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 2
+      },
+      {
+        "carbon_kg": 959.0651,
+        "carbon_kg_stderr": 66.8842,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 3
+      },
+      {
+        "carbon_kg": 958.8401,
+        "carbon_kg_stderr": 66.9101,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 4
+      }
+    ],
+    "ppo_mlp_noband_32": [
+      {
+        "carbon_kg": 958.9137,
+        "carbon_kg_stderr": 66.9028,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 0
+      },
+      {
+        "carbon_kg": 959.0651,
+        "carbon_kg_stderr": 66.8842,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 1
+      },
+      {
+        "carbon_kg": 958.8401,
+        "carbon_kg_stderr": 66.9101,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 2
+      },
+      {
+        "carbon_kg": 958.8401,
+        "carbon_kg_stderr": 66.9101,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 3
+      },
+      {
+        "carbon_kg": 962.5646,
+        "carbon_kg_stderr": 66.6182,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 4
+      }
+    ],
+    "ppo_big_mlp_band_128": [
+      {
+        "carbon_kg": 959.0457,
+        "carbon_kg_stderr": 66.8972,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 0
+      },
+      {
+        "carbon_kg": 959.0154,
+        "carbon_kg_stderr": 66.9086,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 1
+      },
+      {
+        "carbon_kg": 958.8401,
+        "carbon_kg_stderr": 66.9101,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 2
+      },
+      {
+        "carbon_kg": 958.8497,
+        "carbon_kg_stderr": 66.9073,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 3
+      },
+      {
+        "carbon_kg": 958.8401,
+        "carbon_kg_stderr": 66.9101,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 4
+      }
+    ],
+    "ppo_transformer_band": [
+      {
+        "carbon_kg": 959.0651,
+        "carbon_kg_stderr": 66.8842,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 0
+      },
+      {
+        "carbon_kg": 958.8614,
+        "carbon_kg_stderr": 66.9095,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 1
+      },
+      {
+        "carbon_kg": 958.8401,
+        "carbon_kg_stderr": 66.9101,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 2
+      },
+      {
+        "carbon_kg": 959.0651,
+        "carbon_kg_stderr": 66.8842,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 3
+      },
+      {
+        "carbon_kg": 959.0651,
+        "carbon_kg_stderr": 66.8842,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 4
+      }
+    ],
+    "ppo_transformer_noband": [
+      {
+        "carbon_kg": 958.8401,
+        "carbon_kg_stderr": 66.9101,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 0
+      },
+      {
+        "carbon_kg": 958.9137,
+        "carbon_kg_stderr": 66.9028,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 1
+      },
+      {
+        "carbon_kg": 958.8401,
+        "carbon_kg_stderr": 66.9101,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 2
+      },
+      {
+        "carbon_kg": 959.0651,
+        "carbon_kg_stderr": 66.8842,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 3
+      },
+      {
+        "carbon_kg": 958.8614,
+        "carbon_kg_stderr": 66.9095,
+        "unserved_fraction": 0.1282,
+        "sla_violation_fraction": 0.1282,
+        "n_weeks": 12,
+        "seed": 4
+      }
+    ]
+  },
+  "training": {
+    "ppo_mlp_band_32": [
+      {
+        "seed": 0,
+        "params": 934,
+        "last_return": -4742.9644,
+        "last_entropy": 0.3018
+      },
+      {
+        "seed": 1,
+        "params": 934,
+        "last_return": -4166.2614,
+        "last_entropy": 0.2408
+      },
+      {
+        "seed": 2,
+        "params": 934,
+        "last_return": -4312.9292,
+        "last_entropy": 0.4874
+      },
+      {
+        "seed": 3,
+        "params": 934,
+        "last_return": -4688.4134,
+        "last_entropy": 0.101
+      },
+      {
+        "seed": 4,
+        "params": 934,
+        "last_return": -4540.1742,
+        "last_entropy": 0.6104
+      }
+    ],
+    "ppo_mlp_noband_32": [
+      {
+        "seed": 0,
+        "params": 806,
+        "last_return": -4865.7118,
+        "last_entropy": 0.1429
+      },
+      {
+        "seed": 1,
+        "params": 806,
+        "last_return": -4169.2924,
+        "last_entropy": 0.4563
+      },
+      {
+        "seed": 2,
+        "params": 806,
+        "last_return": -4289.8214,
+        "last_entropy": 0.206
+      },
+      {
+        "seed": 3,
+        "params": 806,
+        "last_return": -4686.672,
+        "last_entropy": 0.0825
+      },
+      {
+        "seed": 4,
+        "params": 806,
+        "last_return": -4549.9917,
+        "last_entropy": 0.4538
+      }
+    ],
+    "ppo_big_mlp_band_128": [
+      {
+        "seed": 0,
+        "params": 3718,
+        "last_return": -4614.6644,
+        "last_entropy": 0.6133
+      },
+      {
+        "seed": 1,
+        "params": 3718,
+        "last_return": -4166.6836,
+        "last_entropy": 0.7544
+      },
+      {
+        "seed": 2,
+        "params": 3718,
+        "last_return": -4210.2756,
+        "last_entropy": 0.6056
+      },
+      {
+        "seed": 3,
+        "params": 3718,
+        "last_return": -4687.0761,
+        "last_entropy": 0.546
+      },
+      {
+        "seed": 4,
+        "params": 3718,
+        "last_return": -4540.1742,
+        "last_entropy": 0.4064
+      }
+    ],
+    "ppo_transformer_band": [
+      {
+        "seed": 0,
+        "params": 72518,
+        "last_return": -4112.7102,
+        "last_entropy": 1.0801
+      },
+      {
+        "seed": 1,
+        "params": 72518,
+        "last_return": -5174.6923,
+        "last_entropy": 0.687
+      },
+      {
+        "seed": 2,
+        "params": 72518,
+        "last_return": -4210.2756,
+        "last_entropy": 0.5721
+      },
+      {
+        "seed": 3,
+        "params": 72518,
+        "last_return": -4687.7194,
+        "last_entropy": 0.8551
+      },
+      {
+        "seed": 4,
+        "params": 72518,
+        "last_return": -4540.5477,
+        "last_entropy": 0.7037
+      }
+    ],
+    "ppo_transformer_noband": [
+      {
+        "seed": 0,
+        "params": 72262,
+        "last_return": -4112.6599,
+        "last_entropy": 1.1661
+      },
+      {
+        "seed": 1,
+        "params": 72262,
+        "last_return": -5396.1032,
+        "last_entropy": 0.9159
+      },
+      {
+        "seed": 2,
+        "params": 72262,
+        "last_return": -4210.2756,
+        "last_entropy": 0.7227
+      },
+      {
+        "seed": 3,
+        "params": 72262,
+        "last_return": -4687.6636,
+        "last_entropy": 1.1199
+      },
+      {
+        "seed": 4,
+        "params": 72262,
+        "last_return": -4540.3148,
+        "last_entropy": 1.0829
+      }
+    ]
+  },
+  "comparison": {
+    "run_now": {
+      "carbon_kg": 958.8401,
+      "carbon_kg_stderr": 66.9101,
+      "unserved_fraction": 0.1282,
+      "sla_violation_fraction": 0.1282,
+      "n_weeks": 12,
+      "carbon_vs_run_now_pct": 0.0
+    },
+    "band_aware": {
+      "carbon_kg": 958.9137,
+      "carbon_kg_stderr": 66.9028,
+      "unserved_fraction": 0.1282,
+      "sla_violation_fraction": 0.1282,
+      "n_weeks": 12,
+      "carbon_vs_run_now_pct": 0.0077
+    },
+    "defer": {
+      "carbon_kg": 929.9316,
+      "carbon_kg_stderr": 66.6602,
+      "unserved_fraction": 0.2311,
+      "sla_violation_fraction": 0.2311,
+      "n_weeks": 12,
+      "carbon_vs_run_now_pct": -3.0149
+    },
+    "ppo_mlp_band_32": {
+      "carbon_kg_mean": 958.9083,
+      "carbon_kg_std": 0.0917,
+      "sla_violation_fraction_mean": 0.1282,
+      "n_seeds": 5,
+      "carbon_vs_run_now_pct": 0.0071
+    },
+    "ppo_mlp_noband_32": {
+      "carbon_kg_mean": 959.6447,
+      "carbon_kg_std": 1.6348,
+      "sla_violation_fraction_mean": 0.1282,
+      "n_seeds": 5,
+      "carbon_vs_run_now_pct": 0.0839
+    },
+    "ppo_big_mlp_band_128": {
+      "carbon_kg_mean": 958.9182,
+      "carbon_kg_std": 0.1032,
+      "sla_violation_fraction_mean": 0.1282,
+      "n_seeds": 5,
+      "carbon_vs_run_now_pct": 0.0081
+    },
+    "ppo_transformer_band": {
+      "carbon_kg_mean": 958.9794,
+      "carbon_kg_std": 0.1176,
+      "sla_violation_fraction_mean": 0.1282,
+      "n_seeds": 5,
+      "carbon_vs_run_now_pct": 0.0145
+    },
+    "ppo_transformer_noband": {
+      "carbon_kg_mean": 958.9041,
+      "carbon_kg_std": 0.0949,
+      "sla_violation_fraction_mean": 0.1282,
+      "n_seeds": 5,
+      "carbon_vs_run_now_pct": 0.0067
+    }
+  },
+  "transformer_config": {
+    "d_model": 64,
+    "n_heads": 4,
+    "n_layers": 2,
+    "ff_dim": 128,
+    "context": 48,
+    "dropout": 0.0
+  },
+  "conclusion": {
+    "best_learned_carbon_kg_mean": 958.9041,
+    "run_now_carbon_kg": 958.8401,
+    "transformer_beats_best_mlp": true
+  }
+}
